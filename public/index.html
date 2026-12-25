@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#181b21">
+  <title>FrameView · 动画查看器</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="iconbtn" id="menu" title="资源与设置" aria-label="资源与设置" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#sliders"/></svg></button>
+    <img src="logo.svg" width="34" height="34" alt="">
+    <strong>FrameView</strong><span class="subtitle">动画查看器</span>
+    <div class="actions">
+      <button id="keyboard" title="快捷键 (?)"><svg class="icon" aria-hidden="true"><use href="icons.svg#keys"/></svg>快捷键</button>
+      <div class="divider"></div>
+      <button id="openFolder" title="打开文件夹"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"/></svg><span>打开文件夹</span></button>
+      <button id="open" class="primary"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>打开文件</button>
+    </div>
+    <input id="files" type="file" multiple accept=".webp,.png,.jpg,.jpeg,.json,.skel,.atlas,.txt" hidden>
+    <input id="folders" type="file" multiple webkitdirectory hidden>
+  </header>
+  <div id="workspace">
+    <div id="veil" hidden></div>
+    <aside aria-label="查看器设置">
+      <div class="scroll">
+        <section class="resources">
+          <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#files"/></svg>资源列表 <span class="badge" id="count">0</span><button class="iconbtn" id="clear" title="清空资源列表" aria-label="清空资源列表" ><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"/></svg></button></h2>
+          <div id="list"></div>
+          <button id="drop"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><span>拖入文件或文件夹<small>WebP · Spine · PNG · JPG</small></span></button>
+          <button id="sample" hidden>加载示例动画</button>
+        </section>
+        <details open id="spineSettings" hidden>
+          <summary><svg class="icon" aria-hidden="true"><use href="icons.svg#nodes"/></svg>Spine 设置<svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+          <div class="section-body">
+            <div class="line"><label for="animation">动作</label><select id="animation"></select></div>
+            <div class="line"><label for="skin">皮肤</label><select id="skin"></select></div>
+            <div class="line checks"><label title="贴图已预乘 Alpha 时勾选，普通贴图请取消勾选"><input type="checkbox" id="pma">贴图预乘（PMA）</label></div>
+            <div class="line checks"><label><input type="checkbox" id="bones">骨骼</label><label><input type="checkbox" id="slots">插槽</label><label><input type="checkbox" id="mesh">网格</label></div>
+          </div>
+        </details>
+        <details open>
+          <summary><svg class="icon" aria-hidden="true"><use href="icons.svg#sliders"/></svg>播放设置<svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+          <div class="section-body">
+            <div class="slider-label"><label for="speed">播放速度</label><output for="speed" id="speedValue">1.00×</output><button class="iconbtn" id="speedReset" title="重置播放速度" aria-label="重置播放速度" ><svg class="icon" aria-hidden="true"><use href="icons.svg#reset"/></svg></button></div>
+            <input type="range" min="0.1" max="3" step="0.05" value="1.00" id="speed" aria-label="播放速度">
+            <div class="segments"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1">1×</button><button data-speed="1.5">1.5×</button><button data-speed="2">2×</button></div>
+            <label class="line switch">循环播放<input type="checkbox" role="switch" id="loop" checked></label>
+          </div>
+        </details>
+        <details open>
+          <summary><svg class="icon" aria-hidden="true"><use href="icons.svg#layers"/></svg>画布设置<svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+          <div class="section-body">
+            <div class="slider-label"><label for="zoom">缩放比例</label><output for="zoom" id="zoomValue">100%</output><button class="iconbtn" id="zoomReset" title="重置缩放比例" aria-label="重置缩放比例" ><svg class="icon" aria-hidden="true"><use href="icons.svg#reset"/></svg></button></div>
+            <input type="range" min="1" max="500" step="1" value="100" id="zoom" aria-label="缩放比例">
+            <div class="slider-label"><label for="opacity">不透明度</label><output for="opacity" id="opacityValue">100%</output><button class="iconbtn" id="opacityReset" title="重置不透明度" aria-label="重置不透明度" ><svg class="icon" aria-hidden="true"><use href="icons.svg#reset"/></svg></button></div>
+            <input type="range" min="0" max="100" step="1" value="100" id="opacity" aria-label="不透明度">
+            <div class="line colors"><span>背景</span>
+              <div id="swatches" role="group" aria-label="画布背景">
+                <button title="透明棋盘格" data-bg="checker" class="checker" aria-pressed="true"></button>
+                <button title="黑色" data-bg="#000000" style="background:#08090b"></button>
+                <button title="深灰" data-bg="#373b44" style="background:#373b44"></button>
+                <button title="浅灰" data-bg="#9398a0" style="background:#9398a0"></button>
+                <button title="白色" data-bg="#ffffff" style="background:white"></button>
+                <label title="自定义颜色"><svg class="icon" aria-hidden="true"><use href="icons.svg#palette"/></svg><input type="color" id="custom" value="#546374" aria-label="自定义背景颜色"></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <footer><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg>文件仅在本地处理</footer>
+    </aside>
+    <main>
+      <div id="stage" class="checker">
+        <canvas id="canvas" aria-label="动画预览"></canvas>
+        <div id="guides" hidden></div>
+        <div id="status" class="float" hidden>
+          <span id="state"></span><span id="size"></span><span id="fps"></span>
+        </div>
+        <div id="tools" class="float">
+          <button class="iconbtn" id="hand" title="拖动画布 (H)" aria-label="拖动画布 (H)" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#hand"/></svg></button>
+          <button class="iconbtn" id="axis" title="中心辅助线 (G)" aria-label="中心辅助线 (G)" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#center"/></svg></button>
+          <button class="iconbtn" id="fit" title="适应窗口 (F)" aria-label="适应窗口 (F)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#fit"/></svg></button>
+          <div class="divider"></div>
+          <button class="iconbtn" id="fullscreen" title="全屏 (F11 / 双击画布)" aria-label="全屏 (F11 / 双击画布)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#full"/></svg></button>
+        </div>
+        <div id="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><h1>拖入动画文件或文件夹</h1>
+          <p>支持动态 WebP、Spine 骨骼动画、PNG 和 JPG</p>
+          <button id="browse" class="primary">打开文件</button>
+        </div>
+        <div class="float" id="loading" hidden>正在读取…</div>
+        <div class="float" id="error" role="alert" hidden><span></span><button class="iconbtn" id="dismiss" title="关闭" aria-label="关闭" ><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></div>
+      </div>
+      <div id="player">
+        <div class="transport">
+          <button class="iconbtn" id="prev" title="上一帧 (←)" aria-label="上一帧 (←)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#prev"/></svg></button>
+          <button class="iconbtn" id="play" title="播放 (空格)" aria-label="播放 (空格)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+          <button class="iconbtn" id="next" title="下一帧 (→)" aria-label="下一帧 (→)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#next"/></svg></button>
+        </div>
+        <div class="clock"><span id="time">00:00.00</span><span class="slash">/</span><span id="duration">00:00.00</span></div>
+        <div class="timeline">
+          <div class="ticks"></div>
+          <input id="seek" type="range" min="0" max="1" value="0" step="any" aria-label="播放进度">
+        </div>
+        <div class="framecount"><span id="frame">0</span><span class="slash">/</span><span id="total">0</span> 帧</div>
+        <div class="divider"></div>
+        <button class="iconbtn" id="repeat" title="循环播放 (L)" aria-label="循环播放 (L)" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#repeat"/></svg></button>
+      </div>
+    </main>
+  </div>
+  <div id="overlay" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>松开以导入文件</div>
+  <dialog id="help">
+    <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#keys"/></svg>快捷键<button class="iconbtn" id="closeHelp" title="关闭" aria-label="关闭" ><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></h2>
+    <dl>
+      <dt>打开文件</dt><dd><kbd>Ctrl + O</kbd></dd>
+      <dt>播放 / 暂停</dt><dd><kbd>空格</kbd></dd>
+      <dt>上一帧 / 下一帧</dt><dd><kbd>← / →</kbd></dd>
+      <dt>首帧 / 末帧</dt><dd><kbd>Home / End</kbd></dd>
+      <dt>循环播放</dt><dd><kbd>L</kbd></dd>
+      <dt>缩放画布</dt><dd><kbd>滚轮 / 双指捏合</kbd></dd>
+      <dt>拖动画布工具</dt><dd><kbd>H</kbd></dd>
+      <dt>中心辅助线</dt><dd><kbd>G</kbd></dd>
+      <dt>适应窗口</dt><dd><kbd>F</kbd></dd>
+      <dt>原始大小并居中</dt><dd><kbd>0</kbd></dd>
+      <dt>全屏预览</dt><dd><kbd>双击画布</kbd></dd>
+      <dt>显示快捷键</dt><dd><kbd>?</kbd></dd>
+    </dl>
+  </dialog>
+</body>
+</html>
