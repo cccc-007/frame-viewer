@@ -3,40 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#181b21">
-  <title>FrameView · 动画查看器</title>
+  <meta name="theme-color" content="#0b0d19">
+  <title>星匣 StarKit · 创作百宝箱</title>
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="starkit.css">
+  <link rel="stylesheet" href="compress.css">
+  <link rel="stylesheet" href="image-preview.css">
   <script type="module" src="app.js"></script>
 </head>
-<body>
+<body data-tool="home">
   <header>
     <button class="iconbtn" id="menu" title="资源与设置" aria-label="资源与设置" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#sliders"/></svg></button>
-    <img src="logo.svg" width="34" height="34" alt="">
-    <strong>FrameView</strong><span class="subtitle">动画查看器</span>
-    <div class="actions">
-      <button id="keyboard" title="快捷键 (?)"><svg class="icon" aria-hidden="true"><use href="icons.svg#keys"/></svg>快捷键</button>
-      <div class="divider"></div>
-      <button id="openFolder" title="打开文件夹"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"/></svg><span>打开文件夹</span></button>
-      <button id="open" class="primary"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>打开文件</button>
+    <a class="brand" href="#home" aria-label="星匣 StarKit 首页">
+      <img src="logo.svg" width="40" height="40" alt="">
+      <strong>星匣</strong><span>StarKit</span>
+    </a>
+    <nav id="tabs" aria-label="工具导航"></nav>
+    <div class="actions" id="headerActions">
+      <span id="local"><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg>文件仅在本地处理</span>
+      <button id="keyboard" title="快捷键 (?)" aria-label="快捷键"><svg class="icon" aria-hidden="true"><use href="icons.svg#keys"/></svg><span>快捷键</span></button>
+      <div id="openers">
+        <button id="openFolder" title="打开文件夹" aria-label="打开文件夹"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"/></svg><span>打开文件夹</span></button>
+        <button id="open" class="primary"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>打开文件</button>
+      </div>
     </div>
-    <input id="files" type="file" multiple accept=".webp,.png,.jpg,.jpeg,.json,.skel,.atlas,.txt" hidden>
+    <input id="files" type="file" multiple hidden>
     <input id="folders" type="file" multiple webkitdirectory hidden>
   </header>
-  <div id="workspace">
+  <section id="home" aria-labelledby="homeTitle">
+    <div class="hub">
+      <div class="hero">
+        <h1 id="homeTitle">创作<span>百宝箱</span></h1>
+        <p>预览动画、分析视频、优化图片</p>
+      </div>
+      <div id="toolGrid"></div>
+      <div id="quickImport">
+        <button id="homeDrop">
+          <span class="uploadIcon"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg></span>
+          <span>拖入文件或文件夹快速预览<small>自动识别格式，打开动画或视频查看器</small></span>
+        </button>
+        <div class="actions" id="quickActions"></div>
+      </div>
+    </div>
+  </section>
+  <div id="workspace" hidden>
     <div id="veil" hidden></div>
     <aside aria-label="查看器设置">
       <div class="scroll">
         <section class="resources">
           <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#files"/></svg>资源列表 <span class="badge" id="count">0</span><button class="iconbtn" id="clear" title="清空资源列表" aria-label="清空资源列表" ><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"/></svg></button></h2>
+          <div id="compareBar" hidden><span>勾选同步对照 <b id="lanes"></b> / 4</span><button id="solo">仅看当前</button></div>
           <div id="list"></div>
-          <button id="drop"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><span>拖入文件或文件夹<small>WebP · Spine · PNG · JPG</small></span></button>
+          <button id="drop"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><span>拖入文件或文件夹<small id="formats"></small></span></button>
           <button id="sample" hidden>加载示例动画</button>
         </section>
+        <details open id="videoSettings" hidden>
+          <summary><svg class="icon" aria-hidden="true"><use href="icons.svg#frames"/></svg>逐帧分析<span id="activeTrack" hidden></span><svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+          <div id="estimate" hidden>
+            <label class="line">估算帧率 (FPS)<input id="stepRate" type="number" min="1" max="1000" step="any" value="30"></label>
+            <small>未读取到完整帧索引，帧号和步长按此帧率估算。</small>
+          </div>
+          <form class="line" id="goFrame">
+            <label for="frameNumber">帧号</label>
+            <input id="frameNumber" type="number" min="1" step="1" inputmode="numeric">
+            <span id="frameLimit"></span>
+            <button>跳转</button>
+          </form>
+          <div class="line"><span>帧起点</span><span id="frameTime"></span><span id="frameSpan" title="当前帧时长"></span></div>
+          <div class="line checks">
+            <button id="saveFrame" title="按视频原始尺寸保存，不包含背景和辅助线">保存当前帧 PNG</button>
+            <label><input type="checkbox" id="sound">原声</label>
+          </div>
+        </details>
         <details open id="spineSettings" hidden>
           <summary><svg class="icon" aria-hidden="true"><use href="icons.svg#nodes"/></svg>Spine 设置<svg class="icon" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
           <div class="section-body">
-            <div class="line"><label for="animation">动作</label><select id="animation"></select></div>
+            <div class="line" id="animationLine">
+              <label for="animation">动作</label>
+              <select id="animation"></select>
+              <button class="iconbtn" id="copyAnimation" title="复制动画名" aria-label="复制动画名" disabled>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#copy"/></svg>
+              </button>
+              <span id="copyStatus" role="status"></span>
+            </div>
             <div class="line"><label for="skin">皮肤</label><select id="skin"></select></div>
             <div class="line checks"><label title="贴图已预乘 Alpha 时勾选，普通贴图请取消勾选"><input type="checkbox" id="pma">贴图预乘（PMA）</label></div>
             <div class="line checks"><label><input type="checkbox" id="bones">骨骼</label><label><input type="checkbox" id="slots">插槽</label><label><input type="checkbox" id="mesh">网格</label></div>
@@ -77,10 +127,13 @@
       <div id="stage" class="checker">
         <canvas id="canvas" aria-label="动画预览"></canvas>
         <div id="guides" hidden></div>
+        <div id="panes"></div>
+        <div id="spineEvents" role="status" aria-label="动画事件" hidden></div>
         <div id="status" class="float" hidden>
           <span id="state"></span><span id="size"></span><span id="fps"></span>
         </div>
         <div id="tools" class="float">
+          <button class="iconbtn" id="showFrames" title="显示或隐藏逐帧缩略图" aria-label="显示或隐藏逐帧缩略图" aria-pressed="true" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#frames"/></svg></button>
           <button class="iconbtn" id="hand" title="拖动画布 (H)" aria-label="拖动画布 (H)" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#hand"/></svg></button>
           <button class="iconbtn" id="axis" title="中心辅助线 (G)" aria-label="中心辅助线 (G)" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#center"/></svg></button>
           <button class="iconbtn" id="fit" title="适应窗口 (F)" aria-label="适应窗口 (F)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#fit"/></svg></button>
@@ -88,13 +141,27 @@
           <button class="iconbtn" id="fullscreen" title="全屏 (F11 / 双击画布)" aria-label="全屏 (F11 / 双击画布)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#full"/></svg></button>
         </div>
         <div id="empty" hidden>
-          <svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><h1>拖入动画文件或文件夹</h1>
-          <p>支持动态 WebP、Spine 骨骼动画、PNG 和 JPG</p>
+          <img id="emptyArt" alt="">
+          <h1 id="emptyTitle"></h1>
+          <p id="emptyTip"></p>
           <button id="browse" class="primary">打开文件</button>
         </div>
         <div class="float" id="loading" hidden>正在读取…</div>
         <div class="float" id="error" role="alert" hidden><span></span><button class="iconbtn" id="dismiss" title="关闭" aria-label="关闭" ><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></div>
       </div>
+      <div id="alignBar" role="group" aria-label="多视频帧对齐" hidden>
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#align"/></svg>
+        <strong id="alignStatus"></strong>
+        <span id="alignHint"></span>
+        <div>
+          <button id="alignHome" title="暂停并返回各路起始帧 (Home)" hidden>回到对齐点</button>
+          <button id="resetAlignment" title="清除对齐点，全部回到第 1 帧" hidden>重置对齐</button>
+          <button id="pickFrames" title="暂停并为每路视频选择起始帧">独立选帧</button>
+          <button id="cancelPick" hidden>取消</button>
+          <button id="alignPlay" title="从各路选中的帧同步播放 (空格)" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg>对齐播放</button>
+        </div>
+      </div>
+      <div id="filmstrip" aria-label="视频逐帧缩略图" hidden></div>
       <div id="player">
         <div class="transport">
           <button class="iconbtn" id="prev" title="上一帧 (←)" aria-label="上一帧 (←)" ><svg class="icon" aria-hidden="true"><use href="icons.svg#prev"/></svg></button>
@@ -105,6 +172,7 @@
         <div class="timeline">
           <div class="ticks"></div>
           <input id="seek" type="range" min="0" max="1" value="0" step="any" aria-label="播放进度">
+          <div id="eventMarkers" role="group" aria-label="动画事件位置" hidden></div>
         </div>
         <div class="framecount"><span id="frame">0</span><span class="slash">/</span><span id="total">0</span> 帧</div>
         <div class="divider"></div>
@@ -112,11 +180,14 @@
       </div>
     </main>
   </div>
+  <div id="toolPage" hidden></div>
   <div id="overlay" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>松开以导入文件</div>
   <dialog id="help">
     <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#keys"/></svg>快捷键<button class="iconbtn" id="closeHelp" title="关闭" aria-label="关闭" ><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></h2>
     <dl>
       <dt>打开文件</dt><dd><kbd>Ctrl + O</kbd></dd>
+      <dt>切换工具</dt><dd><kbd>Alt + 1 / 2 / 3</kbd></dd>
+      <dt>返回首页</dt><dd><kbd>Alt + 0</kbd></dd>
       <dt>播放 / 暂停</dt><dd><kbd>空格</kbd></dd>
       <dt>上一帧 / 下一帧</dt><dd><kbd>← / →</kbd></dd>
       <dt>首帧 / 末帧</dt><dd><kbd>Home / End</kbd></dd>

@@ -44,6 +44,11 @@ h2 .iconbtn {margin-left:auto;margin-right:-7px;color:var(--muted)}
 .badge {font:600 12px/19px "Segoe UI",sans-serif;padding:0 6px;border-radius:5px;color:var(--sub);background:#323640;text-align:center;min-width:21px}
 #list {margin:16px 0 12px;display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto}
 #list:empty {margin-bottom:0}
+#compareBar {display:flex;justify-content:space-between;align-items:center;margin:14px 0 -6px;color:var(--muted);font-size:12px;height:20px}
+#compareBar b {color:var(--text);margin-left:4px}
+#solo {color:var(--mint);padding:4px 6px}
+.compareCheck {margin-left:10px;flex:none;width:15px;height:15px}
+.compareCheck:checked:disabled {opacity:1}
 .item {border:1px solid transparent;border-radius:8px;position:relative;background:#242831;min-height:62px}
 .item:hover {background:var(--raised)}
 .item.selected {background:#203836;border-color:#418671}
@@ -95,7 +100,53 @@ input[type=range]:hover::-webkit-slider-thumb {box-shadow:0 0 0 4px #62e4be25}
 #swatches .icon {width:16px}
 #custom {position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
 select {max-width:74%;width:74%;height:32px;background:var(--raised);border-radius:5px;border:1px solid #404551;padding:0 6px}
+#animationLine {position:relative;gap:6px}
+#copyStatus:empty {display:none}
+#animation {width:calc(74% - 38px);min-width:0;margin-left:auto;text-overflow:ellipsis}
+#copyAnimation {background:var(--raised);border:1px solid #404551}
+#copyAnimation:hover:enabled,#animationLine:has(#copyStatus:not(:empty)) #copyAnimation {color:var(--mint)}
+#copyStatus:not(:empty) {
+  position:absolute;right:0;bottom:calc(100% + 5px);border-radius:6px;padding:5px 9px;
+  font-size:12px;pointer-events:none;color:var(--text);background:#101620;border:1px solid #445160
+}
+#spineEvents {
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:94%
+}
+#spineEvents>div {
+  display:flex;align-items:center;max-width:100%;gap:11px;padding:9px 13px;
+  background:#101823f5;border:1px solid #58dec38c;border-radius:10px;box-shadow:0 3px 14px #0003
+}
+#spineEvents>div:not(:last-child) {opacity:.78}
+#spineEvents span {color:var(--mint);font-size:12px;flex:none}
+#spineEvents strong {font-size:15px;font-weight:600;overflow-wrap:anywhere}
+#spineEvents small {color:#b2c1d4;font-variant-numeric:tabular-nums}
+#eventMarkers {position:absolute;inset:auto 6px 19px;height:14px;pointer-events:none}
+#eventMarkers button {
+  position:absolute;top:0;transform:translateX(-50%);width:14px;height:14px;
+  pointer-events:auto;border-radius:4px;background:transparent
+}
+#eventMarkers button::after {
+  content:"";width:7px;height:7px;transform:rotate(45deg);border-radius:1px;
+  background:#ffc278;box-shadow:0 0 0 1px #251d26
+}
+#eventMarkers button:is(:hover,:focus-visible)::after {background:#fff1ba;box-shadow:0 0 8px #ffb660}
 .checks label {display:flex;align-items:center;gap:5px;cursor:pointer}
+#videoSettings .line {gap:8px;font-variant-numeric:tabular-nums}
+#videoSettings input[type=number] {background:var(--raised);border:1px solid #404551;border-radius:5px;padding:0 6px;height:30px;min-width:0;width:90px;cursor:text}
+#videoSettings input::placeholder {color:var(--text);opacity:1}
+#videoSettings button {background:#29403e;color:var(--mint);padding:0 10px;height:30px;font-size:12px;flex:none}
+#videoSettings button:enabled:hover {background:#345750}
+#goFrame label,#frameLimit {white-space:nowrap}
+#frameNumber {flex:1}
+#estimate small {display:block;line-height:1.6;margin-top:6px}
+#frameLimit,#estimate small,#frameSpan {color:var(--muted);font-size:12px}
+#frameTime {font-family:Consolas,monospace;color:var(--text)}
+[data-track="0"] {--lane:var(--mint)}
+[data-track="1"] {--lane:#80b6ff}
+[data-track="2"] {--lane:#ffbe72}
+[data-track="3"] {--lane:#d5a0ff}
+#activeTrack,.videoLabel b,.trackName b {display:inline-grid;place-items:center;flex:none;width:20px;height:20px;color:#101820;background:var(--lane);border-radius:5px;font:bold 12px "Segoe UI",sans-serif}
 aside footer {height:48px;padding:0 22px;gap:7px;font-size:12px;color:#9198a7;flex:none}
 footer .icon {width:15px}
 main {display:flex;flex-direction:column;flex:auto;min-width:0;min-height:0}
@@ -104,6 +155,16 @@ main {display:flex;flex-direction:column;flex:auto;min-width:0;min-height:0}
 #canvas,#guides {display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #canvas.grab {cursor:grab}
 #canvas.grab:active {cursor:grabbing}
+#panes {position:absolute;inset:70px 16px 12px;pointer-events:none}
+.videoPane {position:absolute;overflow:hidden;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff30}
+.videoPane:has([aria-pressed=true]) {box-shadow:inset 0 0 0 2px var(--lane)}
+.videoLabel {position:absolute;top:8px;left:8px;padding:5px 9px 5px 5px;max-width:calc(100% - 16px);background:#15181eee;pointer-events:auto;font-size:12px;z-index:1}
+.videoLabel span,.trackName span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.videoLabel small {color:var(--lane);font-variant-numeric:tabular-nums;font-size:12px}
+#stage:has(.videoPane) #guides {display:none}
+#guides:not([hidden]) + #panes .videoPane::before,#guides:not([hidden]) + #panes .videoPane::after {content:"";position:absolute;border:0 dashed #74e4c690}
+#guides:not([hidden]) + #panes .videoPane::before {width:100%;top:var(--y);border-top-width:1px}
+#guides:not([hidden]) + #panes .videoPane::after {height:100%;left:var(--x);border-left-width:1px}
 #guides {pointer-events:none;overflow:hidden;opacity:.55}
 #guides:before,#guides:after {content:"";position:absolute;border:0 dashed #74e4c6}
 #guides:before {top:var(--y);width:100%;border-top-width:1px}
@@ -124,6 +185,44 @@ main {display:flex;flex-direction:column;flex:auto;min-width:0;min-height:0}
 #empty .icon {width:54px;height:54px;stroke-width:1.3;color:var(--mint)}
 h1 {font-size:22px;font-weight:500;color:var(--text);margin:16px 0 8px}
 #empty p {margin:0 0 22px;line-height:1.8}
+#alignBar,#alignBar>div {display:flex;align-items:center;gap:8px}
+#alignBar {
+  flex:none;min-height:44px;padding:6px 16px;font-size:12px;color:#b5bcd1;
+  border-top:1px solid var(--line);background:linear-gradient(105deg,#231e37,#181b28)
+}
+#alignBar>.icon {color:var(--mint)}
+#alignStatus {color:#e6dbff;font-weight:600;white-space:nowrap}
+#alignHint {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+#alignBar>div {margin-left:auto}
+#alignBar button {padding:0 12px;height:30px;background:#ffffff09;color:#dee2f1;border:1px solid #c6c5ef26}
+#alignBar button:hover {background:#363449}
+#alignBar #pickFrames {background:#b69aff1a;color:#d6c4ff;border-color:#b69aff4a}
+#alignBar #alignPlay {background:linear-gradient(110deg,#d0b7ff,#ab9cff);color:#201638;font-weight:600}
+#alignBar #alignPlay .icon {width:14px;fill:currentColor}
+#alignBar :is(#pickFrames,#alignPlay):hover {filter:brightness(1.15)}
+#filmstrip {--row:50px;--slots:1;flex:none;padding:10px 16px;display:grid;gap:6px;background:#181b21;border-top:1px solid var(--line);max-height:35vh;overflow-y:auto;overflow-x:hidden}
+.filmRow {height:var(--row);display:flex;gap:10px;align-items:stretch;min-width:0}
+.trackName {width:142px;padding:4px 8px;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;text-align:left;font-size:12px;background:var(--raised)}
+.trackName[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--lane)}
+.trackName b {grid-row:1/3}
+.trackName small {color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.filmRow input {
+  width:82px;height:32px;align-self:center;padding:0 5px 0 9px;border-radius:7px;
+  font-size:13px;font-variant-numeric:tabular-nums;background:#101522;
+  border:1px solid color-mix(in srgb,var(--lane) 55%,transparent);color:var(--lane);cursor:text
+}
+.filmRow input:focus {outline-color:var(--lane)}
+.filmRow input:invalid {color:#ffb097;border-color:#fa907a}
+.filmFrames button.alignedStart::before {
+  content:"";position:absolute;inset:3px auto auto 3px;width:8px;height:8px;
+  background:var(--lane);clip-path:polygon(0 0,100% 0,0 100%)
+}
+.filmFrames {display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));grid-template-rows:100%;gap:3px;flex:auto;min-width:0;background:#101217;touch-action:pan-y;border-radius:5px;cursor:ew-resize}
+.filmFrames button {grid-row:1;position:relative;display:block;overflow:hidden;border-radius:4px;background:#242932;min-width:0}
+.filmFrames canvas {display:block;width:100%;height:100%;object-fit:contain;background:#101217;pointer-events:none}
+.filmFrames button::after {content:attr(data-frame);position:absolute;bottom:2px;left:2px;padding:1px 4px;border-radius:3px;font-size:10px;background:#12141ad9;color:var(--text);font-variant-numeric:tabular-nums}
+.filmFrames button:hover,.filmFrames button[aria-current=true] {outline:2px solid var(--lane);outline-offset:-2px}
+.filmFrames button[aria-current=true]::after {background:var(--lane);color:#101820;font-weight:600}
 #player {padding:0 26px;height:80px;gap:22px;flex:none;background:var(--panel);border-top:1px solid var(--line)}
 .transport {gap:10px}
 #play {background:var(--mint);width:40px;height:40px;border-radius:50%;color:#122921}
@@ -133,6 +232,7 @@ h1 {font-size:22px;font-weight:500;color:var(--text);margin:16px 0 8px}
 .clock {font-family:Consolas,"SFMono-Regular",monospace}
 #time,#frame {color:var(--text)}
 #frame {display:inline-block;min-width:var(--digits,2ch);text-align:right}
+.framecount.estimated::before {content:"≈";margin-right:3px}
 .slash {margin:0 7px;color:#666c7b}
 .timeline {position:relative;min-width:35px;flex:auto}
 .ticks {position:absolute;left:6px;right:6px;bottom:18px;height:7px;opacity:.85;pointer-events:none;
@@ -150,6 +250,7 @@ kbd {font-family:inherit;background:var(--raised);padding:3px 7px;border:1px sol
 main:fullscreen,main.expanded {background:var(--bg)}
 main.expanded {position:fixed;inset:0;z-index:6}
 @media(max-height:820px) {
+  #filmstrip {--row:44px;padding-block:8px}
   :root {--bar:58px}
   .resources,details {padding:16px 20px}
   #list {margin-top:12px}
@@ -178,6 +279,20 @@ main.expanded {position:fixed;inset:0;z-index:6}
   #player {height:66px}
 }
 @media(max-width:680px) {
+  #alignBar {min-height:38px;padding:5px 8px;gap:5px}
+  #alignBar>div {gap:4px}
+  #alignBar button {height:28px;padding:0 7px;font-size:11px;gap:4px}
+  #alignHint {display:none}
+  .filmRow input {width:61px;height:30px;font-size:12px;padding:0 5px;appearance:textfield}
+  .filmRow input::-webkit-inner-spin-button {appearance:none}
+  #filmstrip {--row:40px;gap:4px;padding:7px 9px}
+  .filmRow {gap:5px}
+  .trackName {width:44px;display:flex;flex-direction:column;gap:1px;padding:0}
+  .trackName span {display:none}
+  .trackName small {max-width:100%;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+  #panes {inset:54px 8px 8px}
+  .videoLabel {top:4px;left:4px;max-width:calc(100% - 8px);font-size:11px;padding:3px 6px 3px 3px;gap:5px}
+  .videoLabel b,.trackName b {width:17px;height:17px;font-size:11px}
   header strong {font-size:18px;margin-left:5px}
   header img {width:26px;height:26px}
   header {padding:0 10px}
@@ -196,12 +311,24 @@ main.expanded {position:fixed;inset:0;z-index:6}
   .clock {grid-area:2/1;flex-wrap:wrap;max-width:75px;gap:3px;font-size:12px}
   .clock .slash,.framecount {display:none}
   #repeat {grid-area:2/3;justify-self:end}
+  main.video .framecount {display:block;grid-area:2/3;justify-self:end;align-self:end;font-size:11px}
+  main.video .slash {margin:0 3px}
+  main.video #repeat {align-self:start;height:27px}
 }
 @media(max-width:365px) {#size {display:none} header strong {font-size:15px}}
+@media(max-width:390px) {main.video #size {display:none}}
 @media(max-height:490px) and (orientation:landscape) {
+  #alignBar {min-height:0;padding-block:3px}
+  #alignBar button {height:24px}
+  .filmRow input {height:26px}
+  #panes {inset:56px 8px 6px}
+  #filmstrip {--row:32px;max-height:28vh;gap:3px;padding:4px 10px}
+  .trackName {display:flex;width:72px;gap:4px}
+  .trackName span {display:none}
   :root {--bar:46px}
   #player {height:52px;display:flex;padding:0 10px;gap:10px}
-  .framecount,.ticks {display:none}
+  .framecount,main.video .framecount,.ticks {display:none}
+  main.video #repeat {align-self:center}
   #seek {transform:none}
   .transport {gap:0}
   #play {width:34px;height:34px}

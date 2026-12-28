@@ -1,0 +1,84 @@
+#imagePreview {
+  --accent:#ffb177; --mint:var(--accent);
+  width:min(1440px,95vw); height:92dvh; max-width:100vw; max-height:100dvh;
+  padding:0; border-color:#393d53; border-radius:18px; font-size:13px;
+  background:var(--panel); box-shadow:0 22px 80px #04050c99;
+}
+#imagePreview[open] {display:flex;flex-direction:column}
+#imagePreview::backdrop {background:#060812c9;backdrop-filter:blur(7px)}
+#imagePreview :is(.preview-heading,.preview-controls,.preview-meta,.preview-footer) {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex:none; padding:12px 18px;
+}
+#imagePreview .preview-heading {border-bottom:1px solid var(--line)}
+#imagePreview #previewName {
+  user-select:text; font-size:16px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
+}
+#imagePreview .preview-controls {flex-wrap:wrap;color:var(--sub)}
+#imagePreview [role=group] {display:flex;align-items:center;gap:6px}
+#imagePreview [role=group] span {margin-right:4px}
+#imagePreview [role=group] button {
+  height:32px; min-width:32px; padding:0 10px; background:var(--raised); color:var(--text);
+}
+#imagePreview [role=group] button:hover:enabled {background:var(--hover)}
+#imagePreview [role=group] button[aria-pressed=true] {
+  color:var(--accent); background:#ffb17717; box-shadow:0 0 0 1px #ffb17780 inset;
+}
+#imagePreview [data-bg]::before {
+  content:""; width:12px; height:12px; border-radius:3px; box-shadow:0 0 0 1px #ffffff30;
+}
+#imagePreview [data-bg=checker]::before {background:repeating-conic-gradient(#aab1c6 0 25%,#454b60 0 50%) 0/8px 8px}
+#imagePreview [data-bg=black]::before,#imagePreview [data-background=black] {background:#000}
+#imagePreview [data-bg=white]::before,#imagePreview [data-background=white] {background:#fff}
+#imagePreview [data-bg=gray]::before,#imagePreview [data-background=gray] {background:#808080}
+#imagePreview [role=group] button[aria-label] {font-size:18px}
+#imagePreview output {min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#imagePreview .preview-pair {
+  flex:1; min-height:200px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:1fr; gap:1px;
+}
+#imagePreview .preview-pair.stacked {grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
+#imagePreview .preview-pair.single {grid-template-columns:1fr}
+#imagePreview .preview-pane {
+  display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden;
+  outline:1px solid var(--line);
+}
+#imagePreview .preview-meta {
+  padding:8px 14px; background:var(--raised); color:#bfc6dc; font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+#imagePreview .preview-meta span {text-align:right}
+#imagePreview .preview-meta b {color:var(--text);white-space:nowrap}
+#imagePreview .preview-pane + .preview-pane b {color:var(--accent)}
+#imagePreview .preview-viewport {
+  flex:1; min-height:0; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; touch-action:none; cursor:grab; padding:12px;
+}
+#imagePreview .preview-viewport:active {cursor:grabbing}
+#imagePreview [data-background=checker] .preview-viewport {
+  background:repeating-conic-gradient(#202332 0 25%,#181b28 0 50%) 0/20px 20px;
+}
+#imagePreview .preview-viewport img {
+  width:min(100%,var(--image-width)); height:min(100%,var(--image-height));
+  object-fit:contain; pointer-events:none; transform:var(--picture-transform);
+}
+#imagePreview [role=alert] {padding:6px 10px;border-radius:6px;background:var(--panel)}
+#imagePreview .preview-footer {color:var(--muted);font-size:12px;line-height:1.65}
+#imagePreview a[download] {
+  padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600;
+  background:var(--accent); color:#281708; white-space:nowrap;
+}
+#imagePreview a[download]:hover {filter:brightness(1.1)}
+@media(max-width:730px),(max-height:510px) {
+  #imagePreview {width:100vw;height:100dvh;border-radius:0;border:0;font-size:12px}
+  #imagePreview :is(.preview-heading,.preview-footer,.preview-controls,.preview-meta) {padding:8px 10px;gap:6px}
+  #imagePreview [role=group] button {padding:0 8px;gap:4px}
+  #imagePreview .preview-controls {justify-content:center}
+  #imagePreview .preview-meta {font-size:11px}
+  #imagePreview a[download] {padding:8px 10px}
+}
+@media(max-width:415px) {
+  #imagePreview [role=group] > span {display:none}
+  #imagePreview .preview-meta {flex-direction:column;gap:3px}
+  #imagePreview .preview-footer {font-size:11px}
+}

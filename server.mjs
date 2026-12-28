@@ -4,6 +4,7 @@ import { realpath, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { extname, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const portArg = args.findIndex(arg => arg === '--port' || arg.startsWith('--port='));
@@ -34,7 +35,28 @@ const types = {
   '.wasm': 'application/wasm',
 };
 
+// The viewers are available over LAN. Only loopback connections may reach
+// the local image queue, downloads or the command that opens Explorer.
+let imageApp;
+async function serveImages(req, res) {
+  const reject = (code, error) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' })
+    .end(JSON.stringify({ error }));
+  if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) {
+    return reject(403, '图片压缩仅限本机使用，请在运行星匣的电脑上打开 ' + local + '#compress');
+  }
+  try {
+    imageApp ??= import('./server/images.js').then(({ createApp }) =>
+      createApp(process.env.STARKIT_IMAGE_ROOT || fileURLToPath(new URL('.', import.meta.url))));
+    const app = await imageApp;
+    app(req, res);
+  } catch (error) {
+    console.error('图片压缩服务启动失败', error);
+    reject(503, '图片压缩服务启动失败，请检查 Node.js 版本及目录写入权限，执行 npm ci 后重启星匣。');
+  }
+}
+
 const server = createServer(async (req, res) => {
+  if (req.url.startsWith('/api/')) return serveImages(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return res.writeHead(405, { Allow: 'GET, HEAD' }).end();
   }
@@ -58,7 +80,7 @@ const server = createServer(async (req, res) => {
       'Content-Length': info.size,
       'Cache-Control': 'no-cache',
       'X-Content-Type-Options': 'nosniff',
-      'X-Viewer': 'FrameView',
+      'X-Viewer': 'StarKit',
     });
     if (req.method === 'HEAD') return res.end();
     const stream = createReadStream(file);
@@ -84,7 +106,7 @@ function openBrowser() {
 server.on('error', async error => {
   if (error.code === 'EADDRINUSE' && args.includes('--open')) {
     const existing = await fetch(local, {method:'HEAD', redirect:'error', signal:AbortSignal.timeout(1500)}).catch(() => null);
-    if (existing?.headers.get('X-Viewer') === 'FrameView') return openBrowser();
+    if (['StarKit', 'FrameView'].includes(existing?.headers.get('X-Viewer'))) return openBrowser();
   }
   console.error(error.code === 'EADDRINUSE'
     ? '端口 ' + port + ' 已被占用，请用 node server.mjs --port 指定其他端口。'
@@ -93,7 +115,7 @@ server.on('error', async error => {
 });
 
 server.listen(port, '0.0.0.0', () => {
-  console.log('\n动画查看器已启动\n本机访问    ' + local);
+  console.log('\n星匣 StarKit 已启动\n本机访问    ' + local);
   for (const addr of Object.values(networkInterfaces()).flat()) {
     if (addr.family === 'IPv4' && !addr.internal) console.log('局域网访问  ' + url(addr.address));
   }

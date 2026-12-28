@@ -1,0 +1,168 @@
+body[data-tool=compress] {--mint:#ffb177}
+body[data-tool=compress] #toolPage {
+  background:radial-gradient(ellipse at 14% 0%,#63383035,transparent 52%),
+             radial-gradient(ellipse at 98% 76%,#47255d32,transparent 55%),#0c0f1a
+}
+.compressor {
+  width:min(1210px,93vw);margin:auto;padding-block:clamp(24px,5vh,68px);
+  display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:22px;align-items:start;
+  --warm:#ffb177;--warm-soft:#ffb17716;--warm-border:#ffb1774a
+}
+.compressPanel {
+  background:#171a28ee;border:1px solid #b4c8ff21;border-radius:20px;
+  box-shadow:0 14px 50px #05060c45;min-width:0;padding:0 23px 23px
+}
+.compressHeading,.compressHeading button,.compressActions,.compressSummary,.compressNotice,
+.compressQuality,.compressKeep,.compressRow,.compressActions a,#compressHint {display:flex;align-items:center}
+.compressHeading,.compressSummary,.compressQuality,.compressKeep {justify-content:space-between;gap:12px}
+.compressHeading {height:68px}
+.compressHeading h2 {font-size:17px}
+.compressHeading h2 .icon {color:var(--warm);height:20px;width:20px}
+.compressHeading button {color:var(--sub);font-size:13px;padding:7px 8px;margin-right:-8px;gap:6px}
+.compressHeading button .icon {width:16px;height:16px}
+#compressCount {background:#ffffff0f;color:#cbd1e1;font-size:12px;padding:3px 9px;border-radius:7px}
+.compressQueue {display:flex;flex-direction:column;align-self:stretch}
+#compressDrop {
+  flex:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px 16px 54px;border:1px dashed #ffb17766;border-radius:15px;
+  background:radial-gradient(ellipse at 50% 35%,#62353950,transparent 68%),#211e2b;gap:22px;min-height:360px
+}
+#compressDrop img {width:min(330px,90%);mask-image:radial-gradient(ellipse,#000 42%,transparent 73%);margin:-12px 0 -18px}
+#compressDrop strong {display:block;font-size:21px;font-weight:600;letter-spacing:1px}
+.compressor small {display:block;font-size:12px;line-height:1.65;color:#a6aec6;margin-top:5px}
+#compressDrop small {font-size:13px}
+.compressActions {gap:10px;flex:none}
+.compressActions :is(a,button),#compressStart,#compressStop {
+  border-radius:9px;height:39px;background:#ffffff08;gap:7px;
+  padding-inline:16px;border:1px solid #bec7ef35;font-size:13px;white-space:nowrap
+}
+.compressActions :is(a:hover,button:enabled:hover),.compressRow a:hover {background:var(--hover);color:white}
+#compressAdd,#compressStart {
+  background:linear-gradient(110deg,#ffca86,#ff9375);border:0;color:#361b14;font-weight:650
+}
+#compressAdd:enabled:hover,#compressStart:enabled:hover {filter:brightness(1.1);box-shadow:0 4px 22px #ff926427}
+#compressHint {margin:18px auto 0;gap:7px;text-align:center}
+#compressHint .icon {color:#82d4c3;width:16px;height:16px}
+.hasImages #compressDrop {
+  flex:none;min-height:0;flex-direction:row;text-align:left;padding:18px;
+  gap:14px;justify-content:space-between;flex-wrap:wrap;background:#ffb17708
+}
+.hasImages #compressDrop img {display:none}
+.hasImages #compressDrop strong {font-size:15px}
+.hasImages #compressDrop small {font-size:12px;margin-top:3px}
+.hasImages #compressDrop button {height:34px;padding-inline:12px}
+.dragging #compressDrop {background:#ffb17720;border-color:var(--warm)}
+.compressNotice {
+  padding:10px 14px;border-radius:10px;margin-top:14px;background:#ff95791a;gap:9px;color:#ffc8b4;
+  font-size:13px;line-height:1.6;overflow-wrap:anywhere;user-select:text
+}
+#compressMessage {flex:auto}
+#compressRetry {padding:6px 10px;background:#ff947c25}
+.compressSummary {font-size:13px;color:#c3cbe0;padding:16px 0;min-height:58px;flex-wrap:wrap}
+.compressSummary .compressActions :is(button,a) {height:32px;font-size:12px;padding-inline:10px;gap:5px}
+.compressSummary .compressActions .icon {width:15px;height:15px}
+#compressZip {color:var(--warm);background:var(--warm-soft);border-color:var(--warm-border)}
+#compressZip:hover {background:#ffa27533}
+#compressList {max-height:max(340px,calc(100dvh - 420px));overflow:auto}
+.compressRow {border-top:1px solid var(--line);gap:8px;padding:12px 0}
+.compressRow [data-preview] {flex:1;min-width:0;justify-content:start;gap:12px;text-align:left;padding:3px}
+.compressRow img {
+  width:56px;height:56px;object-fit:contain;border-radius:7px;flex:none;
+  background:repeating-conic-gradient(#3c4050 0 25%,#2b2f40 0 50%) 0/14px 14px
+}
+.compressRow [data-preview] span {min-width:0}
+.compressRow strong,.compressRow [data-preview] small {display:block;overflow:hidden;text-overflow:ellipsis}
+.compressRow strong {font-weight:500}
+.compressRow small {margin-top:3px;font-size:12px}
+.compressRow .targetSize {color:var(--warm)}
+.compressRow .iconbtn {display:grid;place-items:center;border-radius:7px}
+.compressRow a.iconbtn {color:var(--warm)}
+.fileChange {font-size:13px;text-align:right;max-width:32%;overflow-wrap:anywhere}
+.compressRow[data-state=ready] .fileChange {color:var(--muted)}
+.compressRow[data-state=working] .fileChange {color:var(--warm)}
+.compressRow[data-state=done] .fileChange small:not(.larger) {color:#6ae3c4}
+.compressRow[data-state=error] .fileChange,.compressRow[data-state=error] .fileChange small,.fileChange small.larger {color:#ffad95}
+
+.compressOptions {position:sticky;top:22px}
+.compressOptions fieldset {min-width:0;margin:0;padding:19px 0 23px;border:0;border-top:1px solid var(--line)}
+.compressQuality span {font-size:12px;color:var(--muted)}
+.compressQuality output {font-size:21px;color:var(--warm);font-weight:600}
+#compressQuality {margin:11px 0 15px}
+.compressPresets {display:flex;gap:6px}
+.compressPresets button {
+  height:34px;flex:1;font-size:12px;color:#c5cce3;border-radius:8px;background:#ffffff09;border:1px solid #f4f6ff0e
+}
+.compressPresets button:hover:enabled {background:var(--hover)}
+.compressPresets [aria-pressed=true] {background:var(--warm-soft);color:var(--warm);border-color:var(--warm-border)}
+.compressOptions fieldset>label:not(.compressKeep) {display:block;margin:21px 0 9px}
+.sizeLine,.sizeTabs,.sizeTabs label,.sizePair,.sizePair label {display:flex;align-items:center}
+.sizeLine {justify-content:space-between;gap:8px;margin:18px 0 9px}
+.sizeLine small {display:inline;margin-left:3px}
+.sizeTabs {padding:3px;background:#101420;border:1px solid var(--line);border-radius:9px}
+.sizeTabs label {
+  position:relative;padding:5px 12px;font-size:12px;color:#acb5ce;border-radius:6px;cursor:pointer
+}
+.sizeTabs input {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.sizeTabs label:has(:checked) {color:var(--warm);background:var(--warm-soft);box-shadow:inset 0 0 0 1px var(--warm-border)}
+.sizeTabs label:has(:focus-visible) {outline:2px solid var(--warm);outline-offset:2px}
+.sizePair {gap:9px;color:var(--muted)}
+.sizePair label {flex:1;min-width:0;gap:7px;font-size:13px;color:var(--sub)}
+#compressFormat,#compressFit,#compressEdge,.sizePair input {
+  display:block;width:100%;max-width:none;height:38px;background:#101420;border:1px solid #383e54;
+  padding-inline:10px;border-radius:8px;font-size:13px
+}
+#compressFit {margin-top:10px}
+#compressEdge,.sizePair input {min-width:0;color:var(--text);cursor:text}
+#compressEdge::placeholder,.sizePair input::placeholder {color:#a6aec6}
+#sizeHelp.invalid {color:#ffad95}
+.compressKeep {cursor:pointer;margin-top:20px;padding-top:19px;border-top:1px solid var(--line)}
+.compressKeep small {margin-top:4px}
+#compressKeep {
+  appearance:none;flex:none;width:36px;height:20px;padding:3px;border-radius:12px;background:#3d4359
+}
+#compressKeep::before {content:"";display:block;width:14px;height:14px;background:#fff;border-radius:50%}
+#compressKeep:checked {background:var(--warm)}
+#compressKeep:checked::before {transform:translateX(16px);background:#351b16}
+#compressProgress {width:100%;margin-bottom:10px;height:7px;accent-color:var(--warm)}
+#compressStart {width:100%;height:44px;font-size:15px}
+#compressStart:disabled {opacity:.58}
+#compressStop {width:100%;margin-top:8px}
+@media(min-width:811px) and (max-height:820px) {
+  .compressor {padding-block:16px}
+  .compressHeading {height:54px}
+  .compressOptions fieldset {padding:12px 0 16px}
+  .compressOptions fieldset>label:not(.compressKeep),.sizeLine {margin:14px 0 7px}
+  .compressKeep {margin-top:13px;padding-top:13px}
+}
+@media(max-width:1040px) {
+  .compressor {width:95vw;gap:14px;grid-template-columns:minmax(0,1fr) 300px}
+  .compressPanel {padding:0 16px 16px}
+  .compressRow {gap:4px}
+  .compressRow img {width:44px;height:44px}
+}
+@media(max-width:810px) {
+  .compressor {grid-template-columns:1fr;width:min(94vw,640px);padding:16px 0 24px}
+  .compressOptions {position:static}
+  .compressPanel {border-radius:15px}
+  .compressHeading {height:54px}
+  .compressHeading h2 {font-size:15px}
+  #compressDrop,.hasImages #compressDrop {padding:18px 10px;gap:14px;min-height:0;justify-content:center;text-align:center}
+  #compressDrop img {width:190px;margin:-10px 0 -15px}
+  #compressDrop strong {font-size:17px}
+  #compressDrop small {font-size:12px}
+  #compressHint {font-size:11px;margin-top:12px}
+  .compressActions :is(button,a) {padding-inline:10px;height:35px}
+  .compressRow [data-preview] {gap:8px}
+}
+@media(max-width:510px) {
+  .compressRow {display:grid;grid-template-columns:auto 32px 32px;row-gap:3px}
+  .compressRow [data-preview] {grid-column:1;grid-row:1}
+  .compressRow [data-remove] {grid-column:3;grid-row:1}
+  .compressRow a {grid-column:2;grid-row:1}
+  .fileChange {grid-row:2;grid-column:1/-1;max-width:none;display:flex;gap:8px;padding-left:55px;text-align:left;flex-wrap:wrap}
+  .fileChange small {line-height:inherit;margin:0}
+  .compressRow [data-preview] small {font-size:11px}
+  .compressPanel {padding-inline:12px}
+  .compressActions {gap:6px}
+  #compressDrop .compressActions button {font-size:12px;padding-inline:8px}
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 840" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#62ebee" stop-opacity=".05"/><stop offset="1" stop-color="#62ebee" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="arc" x2="0" y2="1">
+      <stop stop-color="#5ad5ff" stop-opacity="0"/><stop offset=".55" stop-color="#8e9fff" stop-opacity=".19"/><stop offset="1" stop-color="#9772fa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none">
+    <g stroke="url(#arc)">
+      <ellipse cx="720" cy="465" rx="862" ry="203" transform="rotate(-15 720 465)"/>
+      <ellipse cx="720" cy="465" rx="861" ry="211" transform="rotate(-16 720 465)" opacity=".5"/>
+      <ellipse cx="720" cy="465" rx="864" ry="231" transform="rotate(17 720 465)" opacity=".6"/>
+    </g>
+    <path d="M170 152 287 90m-9 15 56-29m-305 293 65-35" stroke="url(#trail)" stroke-width="1.3"/>
+    <path d="m1158 130 137-78m-129 62 51-29" stroke="url(#trail)"/>
+  </g>
+</svg>

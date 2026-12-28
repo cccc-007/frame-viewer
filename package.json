@@ -7,11 +7,15 @@
     "start": "node server.mjs",
     "build": "node build.mjs",
     "test": "node --test tests/*.test.js",
-    "smoke": "node tests/spine.smoke.mjs && node tests/viewer.smoke.mjs"
+    "smoke": "node tests/spine.smoke.mjs && node tests/viewer.smoke.mjs && node tests/compress.smoke.mjs"
   },
   "dependencies": {
+    "express": "5.3.0",
+    "multer": "2.5.0",
+    "pixi-spine": "4.0.6",
     "pixi.js": "7.4.3",
-    "pixi-spine": "4.0.6"
+    "sharp": "0.35.6",
+    "yazl": "3.3.1"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

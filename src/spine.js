@@ -201,6 +201,12 @@ function createPlayer(spine, renderer, textures, destroy) {
       spine.skeleton.setToSetupPose();
       entry = name ? spine.state.setAnimation(0, name, false) : null;
       player.animation = name;
+      // Read the parsed keys, not runtime callbacks. Measuring the clip and
+      // rendering thumbnails also advance the skeleton outside playback.
+      player.events = (entry?.animation.timelines ?? [])
+        .flatMap(timeline => timeline.events ?? [])
+        .map(event => ({ time: event.time, name: event.data.name }))
+        .sort((a, b) => a.time - b.time);
       const duration = entry?.animation.duration;
       player.duration = Number.isFinite(duration) && duration > 0 ? duration : 0;
       const { x, y, width, height } = measure(spine, entry, player.duration);

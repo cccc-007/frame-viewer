@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" fill="none">
+  <title>星匣 · 环绕星空胶片的播放棱镜</title>
+  <defs>
+    <radialGradient id="sky" cx=".5" cy=".47" r=".58">
+      <stop stop-color="#7842fb"/><stop offset=".42" stop-color="#412b94"/>
+      <stop offset=".76" stop-color="#251e58"/><stop offset="1" stop-color="#15152e"/>
+    </radialGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".79" stop-color="#19162c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#19162c"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".12" stop-color="#f9d5ff" stop-opacity=".73"/>
+      <stop offset=".4" stop-color="#c469ff" stop-opacity=".39"/><stop offset="1" stop-color="#862fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit">
+      <stop stop-color="#6b53ff" stop-opacity="0"/><stop offset=".19" stop-color="#8269ff"/>
+      <stop offset=".37" stop-color="#7cdeff"/><stop offset=".57" stop-color="#8669ff"/>
+      <stop offset=".8" stop-color="#eb93ff"/><stop offset="1" stop-color="#d066ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="film" x2=".93" y2=".2">
+      <stop stop-color="#28186f"/><stop offset=".15" stop-color="#7152e5"/>
+      <stop offset=".27" stop-color="#20238c"/><stop offset=".5" stop-color="#3923a6"/>
+      <stop offset=".73" stop-color="#3d228f"/><stop offset=".93" stop-color="#b553fd"/>
+      <stop offset="1" stop-color="#5f26b1"/>
+    </linearGradient>
+    <linearGradient id="rail">
+      <stop stop-color="#6439c6"/><stop offset=".2" stop-color="#c4e3ff"/>
+      <stop offset=".44" stop-color="#91bdff"/><stop offset=".65" stop-color="#f1bbff"/>
+      <stop offset=".84" stop-color="#ffd8fe"/><stop offset="1" stop-color="#b864ff"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2=".15" y2="1">
+      <stop stop-color="#18176a"/><stop offset=".5" stop-color="#8954ff"/>
+      <stop offset=".72" stop-color="#f28aff"/><stop offset="1" stop-color="#ffc8c0"/>
+    </linearGradient>
+    <linearGradient id="hills" x2=".7" y2=".6">
+      <stop stop-color="#943bf7"/><stop offset="1" stop-color="#4320af"/>
+    </linearGradient>
+    <linearGradient id="filmGloss">
+      <stop stop-color="#11103f" stop-opacity=".8"/><stop offset=".12" stop-color="#4b5afa" stop-opacity=".2"/>
+      <stop offset=".29" stop-color="#62e8ff" stop-opacity=".4"/><stop offset=".42" stop-color="#787cff" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#a250ff" stop-opacity="0"/><stop offset=".88" stop-color="#ff75f7" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#271663" stop-opacity=".75"/>
+    </linearGradient>
+
+    <linearGradient id="edge" x1=".2" y1="0" x2=".32" y2="1">
+      <stop stop-color="#ffd4ff"/><stop offset=".08" stop-color="#d696ff"/>
+      <stop offset=".19" stop-color="#6845ee"/><stop offset=".51" stop-color="#4836b2"/>
+      <stop offset=".71" stop-color="#7650ff"/><stop offset=".9" stop-color="#71deff"/>
+      <stop offset="1" stop-color="#1b3fbc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".12" y1="0" x2=".57" y2=".89">
+      <stop stop-color="#edafff"/><stop offset=".1" stop-color="#db6fff"/>
+      <stop offset=".26" stop-color="#ad3fff"/><stop offset=".54" stop-color="#7940ff"/>
+      <stop offset=".81" stop-color="#4941f4"/><stop offset="1" stop-color="#80eaff"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".35" y2="1">
+      <stop stop-color="#fff3ff"/><stop offset=".29" stop-color="#ff8dfe"/>
+      <stop offset=".44" stop-color="#ffcfff"/><stop offset=".7" stop-color="#9776ff"/>
+      <stop offset="1" stop-color="#a4fdff"/>
+    </linearGradient>
+    <linearGradient id="inner" x1=".14" y1="0" x2=".27" y2="1">
+      <stop stop-color="#fc8eff"/><stop offset=".26" stop-color="#aa42f8"/>
+      <stop offset=".6" stop-color="#6a31e0"/><stop offset="1" stop-color="#304ffe"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1=".5" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#fff1ff"/>
+      <stop offset=".73" stop-color="#ebd9ff"/><stop offset="1" stop-color="#94dfff"/>
+    </linearGradient>
+    <linearGradient id="flare" x1=".09" y1="0" x2=".75" y2="1">
+      <stop stop-color="white" stop-opacity=".82"/><stop offset=".67" stop-color="#fdd2ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-.7" y="-.7" width="2.4" height="2.4"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="glow" x="-.7" y="-.7" width="2.4" height="2.4"><feGaussianBlur stdDeviation="25"/></filter>
+    <path id="prism" d="M383 127C378 83 413 61 451 78L643 163C684 181 690 216 656 245L483 392C447 423 410 408 406 365Z"/>
+    <path id="play" d="M458 174Q455 151 476 160L587 207Q606 215 590 229L492 309Q473 325 471 300Z"/>
+    <path id="shine" d="M0-20C2-4 4-2 14 0C4 2 2 4 0 20C-2 4-4 2-14 0C-4-2-2-4 0-20Z" fill="currentColor"/>
+    <g id="star">
+      <circle r="34" fill="url(#light)"/>
+      <use href="#shine"/>
+    </g>
+    <g id="gem">
+      <path d="M0-16 15-8 0 0-15-8Z" fill="#facfff"/>
+      <path d="M0 0 15-8 15 9 0 18Z" fill="#855aff"/>
+      <path d="M0 0-15-8-15 9 0 18Z" fill="#ea85ff"/>
+      <path d="M-15-8 0 0 15-8M0 0V18" stroke="#fff" stroke-width="1.5"/>
+    </g>
+    <pattern id="dust" width="249" height="187" patternUnits="userSpaceOnUse">
+      <circle cx="44" cy="25" r="1.35" fill="#ffd7fe"/>
+      <circle cx="121" cy="109" r="2" fill="#a498ff"/>
+      <circle cx="140" cy="72" r="1.15" fill="#fff"/>
+      <circle cx="74" cy="79" r="2.25" fill="#d87fff"/>
+      <circle cx="201" cy="165" r="1.2" fill="#8c87fb"/>
+      <circle cx="99" cy="173" r=".85" fill="#fff"/>
+      <circle cx="220" cy="99" r="1.45" fill="#a1eaff"/>
+      <circle cx="27" cy="123" r=".8" fill="#ffafdc"/>
+      <circle cx="61" cy="146" r="1.75" fill="#9985ff"/>
+      <circle cx="186" cy="30" r=".75" fill="#fff"/>
+      <circle cx="234" cy="23" r=".9" fill="#baa1ff"/>
+    </pattern>
+    <g id="landscape">
+      <rect width="120" height="60" fill="url(#dusk)"/>
+      <path d="M1 33 32 29 60 37 111 11 120 10V60H1Z" fill="#b195ff" opacity=".33"/>
+      <path d="M24 13h2m33-6h1m-24 21h2m-25-7h1m85-8h2m13 10h1M70 19h1m19 7h1" stroke="#ffcffd" stroke-linecap="round" stroke-width="1.4"/>
+      <use href="#shine" transform="translate(48 15)scale(.23)" color="white"/>
+      <circle cx="81" cy="30" r="24" fill="url(#light)"/>
+      <circle cx="81" cy="30" r="11" fill="#fff1ec"/>
+      <path d="M0 44 27 17 43 38 57 29 67 38 76 35 84 41 102 25 120 41V60H0Z" fill="url(#hills)"/>
+      <path d="M27 17 21 36 29 29 43 38ZM102 25 84 41 94 36 97 40Z" fill="#c687ff"/>
+      <path d="M0 31 18 35 35 48 53 39 70 48 87 45 99 47 120 30V60H0Z" fill="#312184"/>
+      <path d="M0 44 25 55 50 51 79 55 89 50 94 53 120 39V60H0Z" fill="#281965"/>
+    </g>
+    <clipPath id="frame0"><path d="M195 241.76Q202 258.24 209 265.13V301.33Q202 293.22 195 273.83Z"/></clipPath>
+    <clipPath id="frame1"><path d="M214 270.52Q230.5 286.19 247 295.22V336.77Q230.5 326.14 214 307.69Z"/></clipPath>
+    <clipPath id="frame2"><path d="M253 298.58Q287.5 316.38 322 325.7V372.65Q287.5 361.69 253 340.72Z"/></clipPath>
+    <clipPath id="frame3"><path d="M329 327.63Q380.5 341.04 432 345.44V395.9Q380.5 390.71 329 374.93Z"/></clipPath>
+    <clipPath id="frame4"><path d="M440 346.12Q500 350.88 560 346.12V396.7Q500 402.3 440 396.7Z"/></clipPath>
+    <clipPath id="frame5"><path d="M568 345.44Q619.5 341.04 671 327.63V374.93Q619.5 390.71 568 395.9Z"/></clipPath>
+    <clipPath id="frame6"><path d="M678 325.7Q712.5 316.38 747 298.58V340.72Q712.5 361.69 678 372.65Z"/></clipPath>
+    <clipPath id="frame7"><path d="M753 295.22Q769.5 286.19 786 270.52V307.69Q769.5 326.14 753 336.77Z"/></clipPath>
+    <clipPath id="frame8"><path d="M791 265.13Q798 258.24 805 241.76V273.83Q798 293.22 791 301.33Z"/></clipPath>
+    <path id="front" d="M192 211a308 124 0 0 0 616 0v56a308 146 0 0 1-616 0Z"/>
+    <path id="back" d="M192 211a308 112 0 0 1 616 0v56a308 102 0 0 0-616 0Z"/>
+  </defs>
+  <rect width="1000" height="500" fill="url(#sky)"/>
+  <rect width="1000" height="500" fill="url(#dust)" opacity=".6"/>
+  <g transform="rotate(-14 500 250)">
+    <ellipse cx="510" cy="235" rx="440" ry="106" fill="url(#light)" opacity=".65"/>
+    <g stroke="url(#orbit)">
+      <ellipse cx="500" cy="256" rx="455" ry="110" opacity=".35"/>
+      <ellipse cx="500" cy="256" rx="414" ry="133" opacity=".8" stroke-width="1.5"/>
+      <path d="M137 362Q29 286 198 205M824 324Q969 230 879 176" stroke-width="3"/>
+      <path d="M127 362Q23 301 184 216M814 314Q959 226 879 176" stroke-width="10" filter="url(#blur)"/>
+    </g>
+    <use href="#back" fill="url(#film)" opacity=".73"/>
+    <use href="#back" stroke="url(#orbit)" stroke-width="3"/>
+    <path d="M192 219a308 112 0 0 1 616 0M192 260a308 102 0 0 1 616 0" stroke="url(#rail)" stroke-width="5" stroke-dasharray="6 9" opacity=".73"/>
+    <path d="M195 236a305 104 0 0 1 610 0" stroke="url(#orbit)" stroke-width="31" stroke-dasharray="62 6" opacity=".37"/>
+  </g>
+
+  <ellipse cx="483" cy="224" rx="290" ry="224" fill="url(#light)"/>
+  <use href="#prism" stroke="#e282ff" stroke-width="52" filter="url(#glow)" opacity=".8"/>
+  <path d="M408 72C363 72 341 102 346 148L363 360Q369 446 456 407L647 245 642 169 453 82Z" fill="url(#edge)" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M358 188 375 349Q380 421 445 411L441 416Q371 432 364 358Z" fill="#55eaff" opacity=".57"/>
+  <path d="M364 324 350 141Q346 102 381 85 357 109 358 142L365 318Z" fill="url(#flare)"/>
+  <use href="#prism" fill="url(#glass)" stroke="url(#rim)" stroke-width="5"/>
+  <use href="#prism" transform="translate(42 21) scale(.92 .91)" fill="url(#inner)" stroke="url(#rim)" stroke-width="2.8"/>
+  <path d="M406 245 395 125Q392 70 453 96L627 173Q458 177 406 245Z" fill="url(#flare)" opacity=".63"/>
+  <path d="M404 110 416 240 426 153Q428 115 450 103 426 85 404 110Z" fill="#fff" opacity=".28"/>
+  <path d="M414 348Q419 417 473 380L639 243Q454 324 414 348Z" fill="#bd9dff" opacity=".28"/>
+  <path d="M404 78Q425 64 461 84L595 142Q470 92 441 84 418 77 404 78Z" fill="#fff"/>
+  <path d="M651 247 490 388 624 267Q676 223 672 215 672 229 651 247Z" fill="#fad1ff"/>
+  <path d="M419 373 413 286Q434 379 469 374L511 350 480 379Q434 406 419 373Z" fill="#77d1ff"/>
+  <use href="#play" fill="#fed9ff" stroke="#ffb1ff" stroke-width="15" filter="url(#blur)"/>
+  <use href="#play" fill="#7949de" transform="translate(-8 9)" stroke="#dcb3ff" stroke-width="2"/>
+  <use href="#play" fill="url(#pearl)" stroke="white" stroke-width="4"/>
+  <path d="M461 166Q464 156 478 164L577 205Q484 185 463 245Z" fill="#fff" opacity=".82"/>
+  <g color="#fff">
+    <use href="#star" transform="translate(466 88) rotate(17) scale(1.2)"/>
+    <use href="#star" transform="translate(397 275) scale(.72)"/>
+    <use href="#star" transform="translate(650 251) scale(.64)"/>
+  </g>
+
+  <g transform="rotate(-14 500 250)">
+    <use href="#front" fill="#8e42ff" filter="url(#blur)" opacity=".75"/>
+    <use href="#front" fill="url(#film)" stroke="url(#rail)" stroke-width="3"/>
+    <g>
+      <g clip-path="url(#frame0)"><use href="#landscape" transform="matrix(0.13 0.21 0 0.84 194.44 235.12)"/></g>
+      <g clip-path="url(#frame1)"><use href="#landscape" transform="matrix(0.3 0.22 0 0.89 212.68 264.09)"/></g>
+      <g clip-path="url(#frame2)"><use href="#landscape" transform="matrix(-0.62 -0.25 0 0.95 324.76 323.02)"/></g>
+      <g clip-path="url(#frame3)"><use href="#landscape" transform="matrix(0.93 0.16 0 0.99 324.88 324.09)"/></g>
+      <g clip-path="url(#frame4)"><use href="#landscape" transform="matrix(1.08 0 0 0.98 435.2 344.5)"/></g>
+      <g clip-path="url(#frame5)"><use href="#landscape" transform="matrix(-0.93 0.16 0 0.99 675.12 324.09)"/></g>
+      <g clip-path="url(#frame6)"><use href="#landscape" transform="matrix(0.62 -0.25 0 0.95 675.24 323.02)"/></g>
+      <g clip-path="url(#frame7)"><use href="#landscape" transform="matrix(0.3 -0.22 0 0.89 751.68 290.97)"/></g>
+      <g clip-path="url(#frame8)"><use href="#landscape" transform="matrix(-0.13 0.21 0 0.84 805.56 235.12)"/></g>
+    </g>
+    <use href="#front" fill="url(#filmGloss)"/>
+    <path d="M192 218a308 124 0 0 0 616 0M192 260a308 146 0 0 0 616 0" stroke="url(#rail)" stroke-width="5.5" stroke-dasharray="7 9"/>
+    <path d="M192 211a308 124 0 0 0 616 0M192 267a308 146 0 0 0 616 0" stroke="url(#rail)" stroke-width="2.5"/>
+    <path d="M113 314C235 518 863 450 877 259" stroke="url(#orbit)" stroke-width="1.5"/>
+    <path d="M159 331C301 502 843 417 843 269" stroke="url(#orbit)" stroke-width="2" opacity=".62"/>
+    <path d="M189 362C310 479 833 428 844 272" stroke="url(#orbit)" stroke-width="11" filter="url(#blur)"/>
+    <use href="#star" transform="translate(377 325)" color="#ccfaff"/>
+    <use href="#star" transform="translate(691 382)" color="#fff"/>
+  </g>
+
+  <g color="#fff">
+    <use href="#gem" transform="translate(264 124) rotate(-12) scale(1.16)"/>
+    <use href="#gem" transform="translate(752 362) rotate(24) scale(.86)"/>
+    <use href="#gem" transform="translate(627 64) rotate(12) scale(.46)"/>
+    <use href="#star" transform="translate(143 182) scale(1.13)"/>
+    <use href="#star" transform="translate(334 52) scale(.55)"/>
+    <use href="#star" transform="translate(875 133) scale(.7)"/>
+    <use href="#star" transform="translate(854 305) scale(1.05)"/>
+    <use href="#star" transform="translate(234 399) scale(.79)"/>
+    <use href="#star" transform="translate(710 68) scale(.87)"/>
+    <use href="#star" transform="translate(810 345) scale(.4)"/>
+  </g>
+  <rect width="1000" height="500" fill="url(#fade)"/>
+</svg>

@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-<path d="M5 5.5v25M11 3v30" stroke="#5ae2be" opacity=".68" stroke-linecap="round" stroke-width="3.4"/>
-<path d="M14.5 3.88c0-2.1 2.27-3.22 4-2.05l15 12.9q3.3 3.27 0 6.54l-15 12.9c-1.73 1.17-4 .05-4-2.05Z" fill="#60e6bf"/>
-<path d="m20 11 8.25 7L20 25Z" fill="#171a20"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ice" x2=".35" y2="1"><stop stop-color="#94fff3"/><stop offset="1" stop-color="#39bddb"/></linearGradient>
+    <linearGradient id="iris" x2=".4" y2="1"><stop stop-color="#d5aeff"/><stop offset="1" stop-color="#7663fc"/></linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="m3 19 19 10v17L5 37q-2-1-2-4zm0-4 10-5 7 12z"/>
+  <path fill="url(#iris)" d="M45 19 26 29v17l17-9q2-1 2-4zm0-4-10-5-7 12z"/>
+  <path fill="#f0f6ff" d="M24 1c1.9 8.8 3.5 10.4 11 12-7.5 1.6-9.1 3.2-11 12-1.9-8.8-3.5-10.4-11-12 7.5-1.6 9.1-3.2 11-12"/>
+  <path fill="#9ff5ff" d="m38 1 1.5 3.5L43 6l-3.5 1.5L38 11l-1.5-3.5L33 6l3.5-1.5z"/>
 </svg>

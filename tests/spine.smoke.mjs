@@ -33,7 +33,18 @@ try {
         bones: [{ name: 'root' }, { name: 'child', parent: 'root', length: 8 }],
         slots: [{ name: 'slot', bone: 'child', attachment: 'box' }],
         skins: spine.startsWith('3.7') ? { default: attachments } : [{ name: 'default', attachments }],
-        animations: { move: { bones: { child: { translate: [{ time: 0 }, { time: 1, x: 60 }] } } }, still: {} },
+        events: { spark: {}, unused: {}, hit: {}, start: {} },
+        animations: {
+          move: {
+            bones: { child: { translate: [{ time: 0 }, { time: 1, x: 60 }] } },
+            events: [
+              { time: 0, name: 'start' },
+              { time: 0.5, name: 'hit' }, { time: 0.5, name: 'spark' },
+              { time: 1, name: 'hit' },
+            ],
+          },
+          still: {},
+        },
       };
       const file = new File([JSON.stringify(data)], 'demo.json');
       const player = await viewer.openSpine(file, [file, atlas, texture]);
@@ -57,9 +68,13 @@ try {
       const duration = player.duration;
       const positions = [center(0), center(1), center(0.5)];
       center(0.5, { bones: true, mesh: true, slots: true });
+      const events = structuredClone(player.events);
       player.setAnimation('still');
+      const stillEvents = structuredClone(player.events);
       player.setSkin('default');
-      results.push({ spine, duration, positions, still: center(0), stillDuration: player.duration });
+      const still = center(0), stillDuration = player.duration;
+      player.setAnimation('move');
+      results.push({ spine, duration, positions, still, stillDuration, events, stillEvents, restoredEvents: player.events });
       player.destroy();
     }
     // The long side of the marker should follow the arch, including on seek.
@@ -112,7 +127,7 @@ try {
       paths.push({ spine, rotateMode, start, end, mid, rewind, peak: marker(1 / 60) });
       player.destroy();
     }
-    // A root bone with one 16px region and no animation tracks. Spine 3 and 4
+    // A root bone with one 16px region. Spine 3 and 4
     // have different hash layouts, and 4.1 adds a sequence flag to regions.
     const str = s => [s.length + 1, ...new TextEncoder().encode(s)];
     const floats = (...values) => {
@@ -124,20 +139,30 @@ try {
     const white = [255, 255, 255, 255];
     const poses = [];
     for (const version of ['3.8.99', '4.0.64', '4.1.24']) {
-      const bytes = new Uint8Array([
+      const skeleton = [
         ...(version.startsWith('3') ? str('test') : Array(8).fill(0)),
-        ...str(version), ...floats(-8, -8, 16, 16), 0, 1, ...str('box'),
+        ...str(version), ...floats(-8, -8, 16, 16), 0, 2, ...str('box'), ...str('hit'),
         1, ...str('root'), ...floats(0, 0, 0, 1, 1, 0, 0, 0), 0, 0,
         1, ...str('slot'), 0, ...white, ...white, 1, 0,
         0, 0, 0, 1, 0, 1, 1, 0, 0, 0, ...floats(0, 0, 0, 1, 1, 16, 16), ...white,
-        ...(version.startsWith('4.1') ? [0] : []), 0, 0, 0,
-      ]);
-      const file = new File([bytes], 'demo.skel');
+        ...(version.startsWith('4.1') ? [0] : []), 0,
+      ];
+      const file = new File([new Uint8Array([...skeleton, 0, 0])], 'demo.skel');
       const player = await viewer.openSpine(file, [file, atlas, texture]);
       const ctx = document.createElement('canvas').getContext('2d');
       player.draw(ctx, 0);
-      poses.push({ version, alpha: ctx.getImageData(8, 8, 1, 1).data[3] });
+      const pose = { version, alpha: ctx.getImageData(8, 8, 1, 1).data[3], noEvents: player.events };
       player.destroy();
+
+      const clip = new File([new Uint8Array([
+        ...skeleton, 1, 2, 0, ...floats(0), 0, 0, // One event definition referencing the second string.
+        1, ...str('attack'), ...(version.startsWith('4') ? [1] : []), // 4.x includes the timeline count.
+        0, 0, 0, 0, 0, 0, 0, // Empty timelines up to draw order.
+        1, ...floats(0.25), 0, 0, ...floats(0), 0,
+      ])], 'demo.skel');
+      const animated = await viewer.openSpine(clip, [clip, atlas, texture]);
+      poses.push({ ...pose, events: animated.events });
+      animated.destroy();
     }
     const errors = [];
     for (const [version, files] of [['4.2.00', [atlas, texture]], ['3.8.99', []], ['3.8.99', [atlas]]]) {
@@ -157,7 +182,14 @@ try {
     assert.ok(Math.abs(end - start - 60) < 1 && Math.abs(middle - start - 30) < 1, JSON.stringify(result));
     assert.equal(result.stillDuration, 0);
     assert.ok(Number.isFinite(result.still));
-    console.log('PASS Spine JSON', result.spine);
+    assert.deepEqual(result.events, [
+      { time: 0, name: 'start' },
+      { time: 0.5, name: 'hit' }, { time: 0.5, name: 'spark' },
+      { time: 1, name: 'hit' },
+    ]);
+    assert.deepEqual(result.stillEvents, []);
+    assert.deepEqual(result.restoredEvents, result.events);
+    console.log('PASS Spine JSON motion and animation events', result.spine);
   }
   for (const path of paths) {
     const { start, end, mid, rewind, peak } = path;
@@ -169,7 +201,9 @@ try {
   }
   for (const pose of poses) {
     assert.equal(pose.alpha, 255);
-    console.log('PASS Spine SKEL', pose.version);
+    assert.deepEqual(pose.noEvents, []);
+    assert.deepEqual(pose.events, [{ time: 0.25, name: 'hit' }]);
+    console.log('PASS Spine SKEL pose and animation events', pose.version);
   }
   assert.match(errors[0], /暂不支持 Spine 4\.2\.00/);
   assert.match(errors[1], /配套的图集/);

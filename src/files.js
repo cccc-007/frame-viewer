@@ -1,5 +1,5 @@
 // Read the entries now. The browser clears the drag data store after the drop event.
-export async function droppedFiles(transfer) {
+export async function droppedFiles(transfer, filter = supported) {
   const files = [], pending = []
   for (const item of transfer.items) {
     if (item.kind !== 'file') continue
@@ -11,7 +11,7 @@ export async function droppedFiles(transfer) {
   if (!pending.length && !files.length) return Array.from(transfer.files)
   for (const entry of pending) {
     if (entry.isFile) {
-      if (!supported.test(entry.name)) continue
+      if (!filter.test(entry.name)) continue
       const file = await new Promise((ok, fail) => entry.file(ok, fail))
       file.relativePath = entry.fullPath.slice(1)
       files.push(file)
@@ -28,18 +28,20 @@ export async function droppedFiles(transfer) {
   return files
 }
 
-const supported = /\.(webp|png|jpe?g|json|skel|atlas|txt)$/i
+const supported = /\.(mp4|webp|png|jpe?g|json|skel|atlas|txt)$/i
 export const pathOf = file => file.relativePath || file.webkitRelativePath || file.name
 
 export async function resources(input) {
   const files = [...input].filter(file => supported.test(file.name))
-  const main = [], images = [], sheets = new Set()
+  const main = [], previews = [], sheets = new Set()
   for (const file of files) {
     const ext = file.name.split('.').pop().toLowerCase()
     if (ext === 'json' || ext === 'skel') {
       // Project folders often contain unrelated JSON configuration.
       if (ext === 'json' && files.length > 1 && !/"spine"\s*:/.test(await file.slice(0, 8192).text())) continue
       main.push({ file, files, type:'Spine' })
+    } else if (ext === 'mp4') {
+      previews.push({file, type:'MP4'})
     } else if (ext === 'atlas' || ext === 'txt') {
       if (file.size > 8 * 1024 * 1024) continue
       const names = (await file.text()).matchAll(/^([^\r\n]+?)\.(?:png|webp|jpe?g)\s*\r?\n\s*(?:size|format|filter|pma|repeat):/gim)
@@ -49,11 +51,11 @@ export async function resources(input) {
       }
     } else {
       const type = ext === 'webp' ? 'WebP' : ext === 'png' ? 'PNG' : 'JPG'
-      images.push({file, type})
+      previews.push({file, type})
     }
   }
   // The texture page is already represented by its Spine animation.
-  return main.concat(images.filter(({file}) => !main.length || !sheets.has(pathOf(file).toLowerCase().replace(/\.[^.]+$/, ''))))
+  return main.concat(previews.filter(({file, type}) => type === 'MP4' || !main.length || !sheets.has(pathOf(file).toLowerCase().replace(/\.[^.]+$/, ''))))
 }
 
 export async function openStill(file) {

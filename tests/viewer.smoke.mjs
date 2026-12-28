@@ -4,6 +4,9 @@ import { existsSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { chromium } from 'playwright-core'
+import { testVideo } from './video.smoke.mjs'
+import { testCompare } from './compare.smoke.mjs'
+import { testTabs } from './tabs.smoke.mjs'
 
 const executablePath = process.env.CHROME_PATH || [
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
@@ -31,6 +34,9 @@ try {
     await get(id).evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input'))},value)
   }
   await page.goto(target)
+  await get('home').waitFor()
+  assert.ok(await get('workspace').isHidden())
+  await get('launch-animation').click()
   await page.waitForSelector('#state.playing')
   console.log('Connected to',target,'secure context',await page.evaluate(()=>isSecureContext))
   assert.equal(await read('total'),'60')
@@ -113,13 +119,30 @@ try {
   await get('error').waitFor()
   assert.match(await read('error'),/WebP/)
   await get('clear').click()
+  await get('tab-video').click()
+  await page.waitForSelector('#tab-video[aria-current=page]')
+  await get('empty').waitFor()
+  assert.ok(await get('loop').isChecked())
+  await get('repeat').click()
+  await testVideo(page)
+  await testCompare(page)
+  await get('tab-animation').click()
+  await page.waitForSelector('#tab-animation[aria-current=page]')
+  await get('empty').waitFor()
 
   const atlas = 'test.png\nsize: 16,16\nformat: RGBA8888\nfilter: Linear,Linear\nrepeat: none\nbox\n rotate: false\n xy: 0,0\n size: 16,16\n orig: 16,16\n offset: 0,0\n index: -1\n'
   const skeleton = {
     skeleton:{spine:'3.8.99'}, bones:[{name:'root'}],
     slots:[{name:'slot',bone:'root',attachment:'box'}],
     skins:[{name:'default',attachments:{slot:{box:{width:16,height:16}}}}],
-    animations:{move:{bones:{root:{translate:[{time:0},{time:1,x:60}]}}}, still:{}}
+    events:{start:{},hit:{},sound:{},end:{}},
+    animations:{
+      move:{bones:{root:{translate:[{time:0},{time:1,x:60}]}}},
+      still:{},
+      '角色/攻击_01':{events:[
+        {time:0,name:'start'}, {time:0.5,name:'hit'}, {time:0.5,name:'sound'}, {time:1,name:'end'}
+      ]}
+    }
   }
   async function loadSpine(name, atlasText) {
     await get('files').setInputFiles([
@@ -164,6 +187,49 @@ try {
     assert.equal(await get('pma').isChecked(),checked)
   }
   console.log('PASS Spine PMA pixels, playback state and per-resource overrides')
+  // Exercise both copy paths without writing to the user's system clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+      writeText:async text => { window.copied = text }
+    }})
+  })
+  await get('animation').selectOption('角色/攻击_01')
+  await range('seek',0)
+  const markers = page.locator('#eventMarkers button')
+  assert.equal(await markers.count(),3)
+  assert.match(await read('spineEvents'),/start/)
+  await get('copyAnimation').click()
+  assert.equal(await page.evaluate(()=>window.copied),'角色/攻击_01')
+  assert.equal(await read('copyStatus'),'已复制')
+  await markers.nth(1).click()
+  assert.equal(await read('time'),'00:00.50')
+  assert.equal(await read('state'),'已暂停')
+  assert.match(await read('spineEvents'),/hit · sound/)
+  await get('prev').click()
+  assert.ok(await get('spineEvents').isHidden())
+  await get('next').click()
+  assert.match(await read('spineEvents'),/hit · sound/)
+  await range('seek',0.39)
+  assert.ok(await get('spineEvents').isHidden())
+  if (!await get('loop').isChecked()) await get('repeat').click()
+  await get('play').click()
+  await page.waitForFunction(()=>document.querySelector('#spineEvents').textContent.includes('hit'))
+  await page.waitForFunction(()=>/end.*start/.test(document.querySelector('#spineEvents').textContent))
+  await get('animation').selectOption('still')
+  assert.ok(await get('eventMarkers').isHidden())
+  assert.ok(await get('spineEvents').isHidden())
+  assert.equal(await read('copyStatus'),'')
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined})
+    document.execCommand = cmd => {
+      window.fallbackCopy = document.activeElement.value
+      return cmd === 'copy'
+    }
+  })
+  await get('copyAnimation').click()
+  assert.equal(await page.evaluate(()=>window.fallbackCopy),'still')
+  await page.evaluate(()=>{ delete navigator.clipboard; delete document.execCommand })
+  console.log('PASS animation name copy, LAN fallback, simultaneous events, stepping, playback and loop')
   await get('clear').click()
   await get('sample').click()
   await page.waitForSelector('#state.playing')
@@ -174,6 +240,7 @@ try {
   assert.ok(await page.locator('aside').isVisible())
   await get('menu').click()
   assert.ok(!await page.locator('aside').isVisible())
+  await testTabs(page)
   assert.deepEqual(errors,[])
   assert.ok(requests.every(([method,url])=>method==='GET' && url.startsWith(target)))
   console.log('Playback, seek, frame pixels, controls, import, static WebP, errors, Spine, mobile and local processing OK')
