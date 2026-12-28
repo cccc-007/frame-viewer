@@ -747,7 +747,7 @@ document.addEventListener("keydown", (e) => {
         if (key === "?") $("help").close();
         return;
     }
-    if (active?.mount && key !== "?") return;
+    if (active?.mount && (key !== "?" || e.target.isContentEditable || e.target.matches("input,textarea"))) return;
     if (key === "escape") {
         drawer(false);
         if (document.querySelector("main.expanded")) $("fullscreen").click();

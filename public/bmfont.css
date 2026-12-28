@@ -1,0 +1,62 @@
+.bmTool {--mint:#f2c876;--tool-accent:#f2c876}
+.bmColumns {grid-template-columns:minmax(280px,350px) minmax(0,1fr);align-items:start}
+.bmTool .devHeading h1 {font-size:25px}
+.bmBadge {display:inline-flex;flex:none;align-items:center;border:1px solid #f2c87640;border-radius:20px;padding:6px 12px;color:#f2d69c;font-size:12px;background:#f2c8760b}
+.bmSettings {display:flex;flex-direction:column;gap:17px}
+.bmSettingsGroup,.bmCanvasSettings {display:flex;flex-direction:column;gap:17px;min-width:0}
+.bmCanvasSettings {border-top:1px solid var(--line);padding-top:18px}
+.bmCanvasSettings h3 {margin:0;font-size:14px;font-weight:600}
+.bmSourceTabs {display:flex;gap:4px;background:#0e1420;border-radius:8px;padding:4px}
+.bmSourceTabs button {flex:1;min-height:35px;background:transparent;border-color:transparent}
+.bmSourceTabs button[aria-pressed=true] {background:#3a3221;color:#f2d293;border-color:#f2c87655}
+#bmImageDrop {display:flex;flex-direction:column;gap:12px;border:1px dashed #8c7645;border-radius:9px;background:#f2c87606;padding:18px 14px}
+#bmImageDrop strong {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#bmImageDrop small {line-height:1.8}
+#bmImagesEditor {border-top:1px solid var(--line);padding-top:22px;min-width:0}
+#bmImagesEditor>.devMeta {margin:13px 0 16px}
+#bmImageList {display:flex;flex-direction:column;gap:12px;max-height:580px;overflow:auto;padding:2px}
+.bmImageRow {padding:14px;background:#101521;border:1px solid #343b4f;border-radius:9px}
+.bmImageRowHeading {display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bmImageRowHeading canvas {flex:none;width:48px;height:48px;border:1px solid #343b4f;border-radius:6px;background:#22293a}
+.bmImageRowHeading>span {min-width:0;flex:1;overflow-wrap:anywhere}
+.bmImageRowHeading strong {display:block;font-size:13px;font-weight:500}
+.bmImageRowHeading small {display:block;margin-top:4px}
+.bmImageRowHeading button {padding:5px;min-height:28px}
+.bmImageMetrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bmImageMetrics input {min-width:0}
+#bmImageCount {font-size:12px;color:var(--muted)}
+.bmSettings h2,.bmOutput h2 {height:auto;font-size:16px}
+.bmTool .devField {display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:13px;color:var(--sub);margin:0}
+.bmTool .devField input:not([type=color]),.bmTool .devField select,.bmTool textarea {width:100%;max-width:none;background:#101420;border:1px solid #353c50;border-radius:7px;color:var(--text);padding:9px 10px;font:inherit;user-select:text}
+.bmTool .devField select {height:38px;cursor:pointer}
+.bmTool textarea {resize:vertical;line-height:1.65;min-height:64px}
+.bmTool .devField input[type=color] {width:100%;height:39px;padding:4px;background:#101420;border:1px solid #353c50;border-radius:7px}
+.bmTool .devField #bmCount {color:var(--muted);font-size:12px}
+.bmGrid {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bmTool .devCheck {display:flex;align-items:center;gap:7px;color:var(--sub);font-size:13px}
+.bmTool .devActions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bmTool .devActions>button,.bmTool #bmGenerate {min-height:35px;padding:7px 12px;border:1px solid #3a4054;border-radius:7px;background:#252b3d;font-size:12px}
+.bmTool .devActions>.primary,.bmTool #bmGenerate {color:#30220a;background:#f2c876;border-color:#f2c876;font-weight:650}
+.bmTool .devActions>.primary:hover:enabled,.bmTool #bmGenerate:hover:enabled {background:#ffda94}
+.bmTool .devMeta {font-size:12px;line-height:1.7;color:var(--muted);display:block;overflow-wrap:anywhere}
+.bmTool .bmScope {padding-top:13px;border-top:1px solid var(--line)}
+.bmTool .bmPresets {gap:6px}
+.bmTool .bmPresets>button {font-size:11px;padding:5px 9px;min-height:28px}
+.bmOutput {display:flex;flex-direction:column;gap:18px;min-width:0}
+.bmOutputHeading {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bmViewTabs {display:flex;gap:3px;background:#101420;padding:4px;border-radius:8px}
+.bmViewTabs button {padding:7px 12px;color:var(--muted);font-size:12px}
+.bmViewTabs [aria-pressed=true] {background:#3a3221;color:#f2d293}
+.bmCanvasWrap {overflow:auto;border:1px solid #343a4e;border-radius:10px;margin:14px 0 9px;min-height:200px;display:grid;place-items:center;--c1:#171c29;--c2:#202737;--grid:20px}
+.bmCanvasWrap canvas {display:block;max-width:100%;height:auto;object-fit:contain}
+.bmAtlasWrap {padding:16px;max-height:620px;min-height:320px}
+.bmAtlasWrap canvas {max-height:570px;max-width:100%;width:auto}
+.bmTextView {min-width:0}
+.bmTool #bmStats {padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bmTool #bmNotice {border:1px solid #f2c87635;background:#f2c8760a;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;color:#e0c594}
+.bmTool #bmNotice[data-error=true] {color:#ffa9af;border-color:#ff73803b;background:#ff73800a}
+.bmTool #bmMissing:not(:empty) {color:#f2c876}
+.bmTool.dragging {outline:2px dashed #f2c876;outline-offset:-8px}
+@media(max-width:1000px) {.bmColumns {grid-template-columns:minmax(250px,300px) minmax(0,1fr)}}
+@media(max-width:760px) {.bmColumns {grid-template-columns:1fr}.bmTool .devHeading h1 {font-size:21px}.bmOutputHeading {gap:12px}.bmAtlasWrap {min-height:240px}.bmBadge {display:none}}
+@media(max-width:1100px) {.bmImageMetrics {grid-template-columns:repeat(2,minmax(0,1fr))}}

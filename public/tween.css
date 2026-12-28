@@ -1,0 +1,112 @@
+body[data-tool=tween] {--mint:#8adfdc}
+body[data-tool=tween] #toolPage {background:radial-gradient(ellipse at 12% 12%,#174b5d25,transparent 55%),#0c0f1a}
+.tweenEditor {--accent:#8adfdc;--tool-accent:#8adfdc;max-width:1320px}
+.tweenHeading {display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+.tweenEyebrow {font:600 10px/1.5 "Segoe UI",sans-serif;letter-spacing:2.4px;color:#78d5d3}
+.tweenHeading h1 {font-size:27px;letter-spacing:.5px;margin:6px 0 8px}
+.tweenHeading p {color:var(--muted);margin:0;line-height:1.6}
+.tweenHeading>button {border:1px solid #97afc033;background:#ffffff06;padding:11px 15px;gap:7px;border-radius:9px;color:#c5cee4}
+.tweenWorkspace {display:grid;grid-template-columns:minmax(350px,1.02fr) minmax(350px,1fr);gap:20px;align-items:stretch}
+.tweenEditor .devPanel {padding:22px;border-radius:17px;background:#151a28;border:1px solid #b4c8ff21;min-width:0}
+.tweenSectionTitle {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tweenSectionTitle h2 {font-size:15px;letter-spacing:.3px;height:auto;gap:8px;margin:0}
+.tweenSectionTitle h2>.icon {color:var(--accent)}
+.tweenSectionTitle>span {font-size:11px;color:#99abc4;background:#ffffff07;border-radius:5px;padding:4px 8px}
+.tweenCurvePanel {display:flex;flex-direction:column}
+#tweenGraph {display:block;width:100%;min-width:0;touch-action:none;overflow:visible;flex:auto;margin:6px 0 0}
+#tweenGrid path {stroke:#7a94b016;stroke-width:1}
+#tweenGrid .tweenMainAxis {stroke:#7a94b044}
+#tweenGrid text {font:11px "Segoe UI",sans-serif;fill:#7f90ad}
+.tweenAxis {font:12px "Microsoft YaHei UI",sans-serif;fill:#9babca}
+.tweenGuide {stroke:#99b9d663;stroke-width:1.5;stroke-dasharray:5 5}
+#tweenEnds circle {fill:#c8d5e8;stroke:#151a28;stroke-width:2}
+.tweenHandle {stroke-width:3;cursor:grab;transition:stroke-width .15s}
+.tweenHandle:active {cursor:grabbing}
+.tweenHandle:hover,.tweenHandle:focus {stroke-width:5;outline:none}
+#tweenHandle1 {fill:#142d32;stroke:#75e4d8}
+#tweenHandle2 {fill:#2a2948;stroke:#b0a5ff}
+#tweenMarker {fill:#fcfffb;stroke:#8adfdc;stroke-width:2;pointer-events:none;filter:drop-shadow(0 0 5px #83e3d57a)}
+#tweenCrosshair {stroke:#8adfdc6e;stroke-width:1;fill:none;stroke-dasharray:3 4;pointer-events:none}
+.tweenPoints {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.tweenPoints fieldset {display:flex;gap:12px;padding:0;border:0;margin:0;min-width:0}
+.tweenPoints legend {font-size:12px;color:#b6c2db;padding:0 0 9px}
+.tweenPointDot {display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.tweenPointDot.first {background:#75e4d8}
+.tweenPointDot.second {background:#b0a5ff}
+.tweenPoints label {display:flex;align-items:center;gap:7px;color:#99abc4;font:12px "Segoe UI",sans-serif;min-width:0}
+.tweenEditor input[type=number],.tweenEditor select {background:#0c111e;border:1px solid #91aac429;border-radius:7px;color:#e8edf7;padding:9px;max-width:100%;height:37px;width:100%;font-variant-numeric:tabular-nums;cursor:text}
+.tweenPoints input {min-width:0}
+.tweenTiming {display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:#0b111d;padding:8px 8px 8px 14px;gap:8px;margin-top:18px;min-height:44px}
+.tweenTiming code {font:12px/1.6 Consolas,monospace;color:#a0dfdb;user-select:text;overflow-wrap:anywhere}
+.tweenTiming button {width:28px;height:28px;flex:none;color:#99abc4}
+.tweenHelp {font-size:11.5px;line-height:1.8;color:#8e9bb7;margin:12px 0 0;user-select:text}
+.tweenRight {display:flex;flex-direction:column;gap:20px;min-width:0}
+.tweenPresets {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:17px}
+.tweenPresets button {display:flex;flex-direction:column;padding:10px 4px;gap:5px;border:1px solid #8ba1b318;border-radius:8px;background:#ffffff03;color:#9cabc6;min-width:0;font:11px "Segoe UI",sans-serif}
+.tweenPresets svg {display:block;width:43px;height:35px;overflow:visible}
+.tweenPresets path:first-child {stroke:#64758a44;stroke-width:1;fill:none}
+.tweenPresets path:last-child {stroke:currentColor;stroke-width:2;fill:none}
+.tweenPresets button[aria-pressed=true] {background:#8adfdc0c;border-color:#8adfdc70;color:#93e3dd}
+.tweenPresets button:hover:enabled {background:#8adfdc0b}
+.tweenPreviewPanel {flex:auto}
+.tweenLoop {display:flex;align-items:center;gap:7px;color:#b0bcd3;font-size:12px}
+#tweenScene {height:178px;position:relative;overflow:hidden;margin:16px 0 18px;border-radius:10px;background:radial-gradient(ellipse at 50% 55%,#1f3d5033,transparent 75%),#0c121f;border:1px solid #91aac417}
+.tweenRail {position:absolute;top:50%;left:80px;right:80px;height:1px;border-top:1px dashed #8ccad23a}
+.tweenRail i {position:absolute;width:7px;height:7px;background:#22444b;border:1px solid #8ac6ce55;border-radius:50%;top:-4px}
+.tweenRail i:first-child {left:20px}
+.tweenRail i:last-child {right:-28px}
+.tweenActor {position:absolute;left:56px;top:calc(50% - 24px);width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#8bf0d7,#75bcd9 60%,#a69ce7);color:#172f43;font-size:31px;box-shadow:0 5px 24px #8adfdc25;will-change:transform,opacity;transform-origin:center}
+.tweenActor span {transform:rotate(-10deg)}
+.tweenSceneLabels {position:absolute;left:70px;right:70px;bottom:24px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#657a95}
+.tweenSceneMode {position:absolute;left:12px;top:10px;font-size:10px;letter-spacing:2px;color:#617792}
+#tweenScene:not([data-mode=move]) .tweenActor {left:50%}
+#tweenScene:not([data-mode=move]) :is(.tweenRail,.tweenSceneLabels) {display:none}
+.tweenPreviewOptions {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tweenPreviewOptions>label {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#a9b7ce;white-space:nowrap}
+.tweenEditor .tweenPreviewOptions select {font-size:12px;width:94px;cursor:pointer}
+.tweenPreviewOptions>label>span {display:flex;align-items:center;gap:6px}
+.tweenPreviewOptions input[type=number] {width:65px;text-align:center;font-size:12px}
+.tweenTransport {display:flex;align-items:center;gap:10px;margin-top:19px}
+.tweenTransport .primary {height:33px;padding-inline:11px;font-size:12px;border-radius:7px;background:#89ded7;color:#163537;gap:5px}
+.tweenEditor button.primary:hover:enabled {background:#a2eee7;color:#163537}
+#tweenRestart {width:29px;height:29px;color:#a5b5cd;flex:none}
+#tweenRestart .icon {height:16px;width:16px}
+#tweenSeek {margin:0;min-width:20px}
+#tweenTime {font:10px "Segoe UI",sans-serif;color:#9aacc6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tweenReadings {display:flex;justify-content:space-between;gap:10px;padding-top:14px;margin-top:15px;border-top:1px solid #a8bce41a;font-size:11px;color:#7e94af}
+.tweenReadings output {font-variant-numeric:tabular-nums;color:#aec9df;margin-left:5px}
+.tweenEditor .tweenCodePanel {margin-top:20px;padding-bottom:18px}
+.tweenCodeTabs {display:flex;gap:5px;flex-wrap:wrap}
+.tweenCodeTabs button {height:34px;padding:0 12px;color:#91a2bd;font-size:12px;border-radius:7px}
+.tweenCodeTabs button[aria-pressed=true] {background:#8adfdc10;color:#a3e1db}
+.tweenCodePanel .devActions {display:flex;gap:8px}
+.tweenCodePanel .devActions button {height:33px;padding-inline:11px;font-size:12px;color:#bdcae0;background:#ffffff06;border:1px solid #a8bce425;gap:7px;border-radius:7px}
+.tweenCodePanel pre {padding:18px;margin:16px 0 0;max-height:280px;overflow:auto;border-radius:9px;background:#0b101b;border:1px solid #a8bce413;font:12px/1.8 Consolas,"Courier New",monospace;color:#afcbdc;user-select:text;tab-size:2;white-space:pre;overflow-wrap:normal}
+#tweenNotice {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border:1px solid #8adfdc55;color:#c5ede9;background:#193438f5;box-shadow:0 10px 30px #0005;border-radius:9px;z-index:4;max-width:90vw;font-size:13px;text-align:center}
+@media (max-width:1050px) {
+  .tweenWorkspace {gap:15px;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)}
+  .tweenEditor .devPanel {padding:18px}
+  .tweenPreviewOptions {grid-template-columns:1fr;gap:10px}
+  .tweenPoints {gap:10px}
+  .tweenPoints fieldset {gap:6px}
+  .tweenPoints label {gap:4px}
+  .tweenPoints input[type=number] {padding:8px 4px;font-size:12px}
+  .tweenTransport {gap:6px}
+  #tweenTime {font-size:9px}
+}
+@media (max-width:760px) {
+  .tweenWorkspace {grid-template-columns:minmax(0,1fr)}
+  .tweenHeading h1 {font-size:23px}
+  .tweenHeading>button {font-size:11px;padding:9px;gap:5px}
+  .tweenHeading>button .icon {width:15px;height:15px}
+  .tweenHeading p {font-size:12px}
+  .tweenEyebrow {font-size:9px}
+  .tweenRight {gap:15px}
+  .tweenPreviewOptions {grid-template-columns:1fr 1fr;gap:10px}
+  .tweenPreviewOptions>label {font-size:11px;gap:5px}
+  .tweenEditor .tweenPreviewOptions select {width:76px;padding:6px}
+  .tweenPreviewOptions input[type=number] {width:54px}
+  .tweenCodePanel .tweenSectionTitle {flex-wrap:wrap;gap:12px}
+  .tweenPoints {margin-top:0}
+  .tweenCodeTabs button {padding-inline:8px}
+}

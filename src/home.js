@@ -1,4 +1,8 @@
 import { mountCompressor } from './compress.js'
+import { mountAtlas } from './atlas.js'
+import { mountTween } from './tween.js'
+import { mountTexturePacker } from './texture-packer.js'
+import { mountBMFont } from './bmfont.js'
 
 // The home cards, navigation and keyboard shortcuts share this list.
 // New standalone tools can supply mount(element) instead of viewer formats.
@@ -19,6 +23,22 @@ export const tools = [
     id:'compress', name:'图片压缩', icon:'compress', color:'#ffb177', tint:'#251922',
     art:'art-compress.svg', description:'批量压缩、转换格式，对比画质与体积',
     mount:mountCompressor
+  },
+  {
+    id:'atlas', name:'图集查看与拆分', icon:'atlas', color:'#7ecbff', tint:'#102336',
+    description:'查看精灵区域，恢复裁剪尺寸并批量拆分 PNG', mount:mountAtlas
+  },
+  {
+    id:'tween', name:'Tween 曲线编辑器', icon:'curve', color:'#f2a6dc', tint:'#2b1930',
+    description:'拖动缓动曲线，预览动画并复制 Cocos Tween 代码', mount:mountTween
+  },
+  {
+    id:'texturepacker', name:'TexturePacker', icon:'pack', color:'#ffcb80', tint:'#2c2119',
+    description:'合并精灵贴图，导出 JSON 或 Cocos plist 图集', mount:mountTexturePacker
+  },
+  {
+    id:'bmfont', name:'BMFont', icon:'font', color:'#a9c4ff', tint:'#1c223a',
+    description:'字体或散图生成位图字体，自定义画布并导出', mount:mountBMFont
   }
 ]
 const home = {id:'home', name:'首页', icon:'home', color:'#a3beff'}

@@ -1,0 +1,15 @@
+.texturePacker {--tool-accent:#ffcb80}
+.packBar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.packBar h2 {margin-bottom:0}
+.packBar + .devPreview {margin-top:18px}
+.packHint {margin-top:18px}
+.packQueueHeading {margin-top:20px;border-top:1px solid var(--line)}
+.packQueueHeading h3 {margin:16px 0 0}
+.packQueueHeading small {margin-top:16px}
+.packRow {display:flex;align-items:center;gap:12px;padding:8px;background:#1e2535;border:1px solid var(--line);border-radius:8px}
+.packRow>canvas {width:44px;height:44px;flex:none;border-radius:5px;background:#101521}
+.packRow>span {min-width:0;flex:1;font-size:13px;overflow-wrap:anywhere}
+.packRow small {display:block}
+.packRow>button {padding:5px;min-height:28px}
+.texturePacker .devPreview canvas {image-rendering:pixelated;max-height:560px;width:auto}
+@media(max-width:790px) {.texturePacker .devPreview canvas {max-height:none;max-width:100%;height:auto}}
